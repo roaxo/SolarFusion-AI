@@ -1,5 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:solarfusion/common/dio_client.dart';
+import 'package:solarfusion/controllers/request_controller.dart';
+import 'package:solarfusion/screens/request_panel_screen.dart';
+import 'package:solarfusion/services/request_service.dart';
 import 'common/Tcolor.dart';
 import 'screens/OTP_reset_screen.dart';
 import 'screens/reset_pass_screen.dart';
@@ -11,9 +16,14 @@ import 'services/auth_service.dart';
 import 'controllers/auth_controller.dart';
 
 void main() {
-  Get.put(AuthService());
+  Get.put<Dio>(DioClient.createDio());
+  Get.put(AuthService(Get.find<Dio>()));
+  Get.put(RequestService(Get.find<Dio>()));
   Get.put(AuthController());
+  Get.put(RequestController());
 
+  // Get.lazyPut(() => AuthService(Get.find<Dio>()));
+  // Get.lazyPut(() => RequestService(Get.find<Dio>()));
   runApp(MainApp());
 }
 
@@ -24,11 +34,14 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      home: 
+      // SplashScreen(),
+      RequestPanelScreen(),
+
       theme: ThemeData(
         fontFamily: "Metropolis",
         brightness: Brightness.light,
-        scaffoldBackgroundColor: TColor.white,
+        scaffoldBackgroundColor: TColor.uiSecondary,
         primaryColor: TColor.primary,
         colorScheme: const ColorScheme.light(
           primary: Color(0xffbb9f04),

@@ -46,7 +46,7 @@ class SignUpScreen extends StatelessWidget {
                     icon: Icons.camera_alt,
                     label: 'Camera',
                     onTap: () {
-                      Get.back(); // ✅ Use GetX navigation
+                      Get.back(); 
                       authController.pickImage(ImageSource.camera);
                     },
                   ),
@@ -54,7 +54,7 @@ class SignUpScreen extends StatelessWidget {
                     icon: Icons.photo_library,
                     label: 'Gallery',
                     onTap: () {
-                      Get.back(); // ✅ Use GetX navigation
+                      Get.back();
                       authController.pickImage(ImageSource.gallery);
                     },
                   ),

@@ -10,8 +10,10 @@ dependencies:
   dio: ^5.9.1 
   flutter:
     sdk: flutter
+  flutter_map: ^8.2.2
   get: ^4.7.3
   image_picker: ^1.1.2
+  latlong2: ^0.9.1
   otp_pin_field: ^1.4.1
   url_launcher: ^6.3.2
     

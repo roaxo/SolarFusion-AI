@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:solarfusion/screens/home_screen.dart';
+import 'package:solarfusion/screens/request_panel_screen.dart';
 
 import '../screens/placeholder_screen.dart';
 import '../screens/profile_screen.dart';
@@ -22,7 +23,7 @@ class MainTabController extends GetxController{
       case 3:
         return  ProfileScreen();
       case 4:
-        return  PlaceholderScreen();
+        return  RequestPanelScreen();
       default:
         return  PlaceholderScreen();
     }

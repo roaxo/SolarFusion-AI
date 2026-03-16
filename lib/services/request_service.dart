@@ -6,9 +6,8 @@ class RequestService extends GetxService{
   RequestService(this._dio);
 
   Future<Response> sendRequest(Map<String, dynamic> placeData) async{
-    try{
-      final resp = await _dio.post("/api/OwnerPlaceInfo/SendRequest");
-    }
+    
+      return _dio.post("/api/OwnerPlaceInfo/SendRequest", data: placeData);
   }
 
 }

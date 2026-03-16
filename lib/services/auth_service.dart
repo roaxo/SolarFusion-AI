@@ -1,11 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Response, MultipartFile, FormData;
 import '../controllers/auth_controller.dart';
 
 class AuthService extends GetxService {
-  //added late to add the intreceptor
-  late final Dio _dio;
+  final Dio _dio;
+  AuthService(this._dio);
 
   final Uri linkedInUrl = Uri.parse(
     'https://renewenergy.runasp.net/api/Authentication/LinkedInAuthenticationRequest',
@@ -14,46 +13,44 @@ class AuthService extends GetxService {
     'https://renewenergy.runasp.net/api/Authentication/GoogleAuthenticationRequest',
   );
 
-  // final authController = Get.find<AuthController>();
-
   @override
   void onInit() {
     super.onInit();
 
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: "https://renewenergy.runasp.net",
-        connectTimeout: const Duration(seconds: 60),
-        receiveTimeout: const Duration(seconds: 60),
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-        },
-      ),
-    );
+    // _dio = Dio(
+    //   BaseOptions(
+    //     baseUrl: "https://renewenergy.runasp.net",
+    //     connectTimeout: const Duration(seconds: 60),
+    //     receiveTimeout: const Duration(seconds: 60),
+    //     headers: {
+    //       "Accept": "application/json",
+    //       "Content-Type": "application/json",
+    //     },
+    //   ),
+    // );
 
-    _dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) {
-          // ✅ FIND IT HERE: Only when a request is actually made
-          final authController = Get.find<AuthController>();
-          final token = authController.token.value;
+    // _dio.interceptors.add(
+    //   InterceptorsWrapper(
+    //     onRequest: (options, handler) {
+    //       // ✅ FIND IT HERE: Only when a request is actually made
+    //       final authController = Get.find<AuthController>();
+    //       final token = authController.token.value;
 
-          if (token.isNotEmpty) {
-            options.headers["Authorization"] = "Bearer $token";
-          }
-          return handler.next(options);
-        },
-      ),
-    );
+    //       if (token.isNotEmpty) {
+    //         options.headers["Authorization"] = "Bearer $token";
+    //       }
+    //       return handler.next(options);
+    //     },
+    //   ),
+    // );
 
-    _dio.interceptors.add(
-      LogInterceptor(
-        requestBody: true,
-        responseBody: true,
-        logPrint: (obj) => debugPrint(obj.toString()),
-      ),
-    );
+    // _dio.interceptors.add(
+    //   LogInterceptor(
+    //     requestBody: true,
+    //     responseBody: true,
+    //     logPrint: (obj) => debugPrint(obj.toString()),
+    //   ),
+    // );
   }
 
   Future<Response> resetPasswordRequest(String email) async {
@@ -203,7 +200,7 @@ class AuthService extends GetxService {
       if (imagePath != null && imagePath.isNotEmpty) {
         formData.files.add(
           MapEntry(
-            "ProfileImage",
+            "ProfileImageFile",
             await MultipartFile.fromFile(
               imagePath,
               filename: imagePath.split('/').last,
@@ -218,90 +215,4 @@ class AuthService extends GetxService {
       throw e.response?.data['Message'] ?? "Update failed";
     }
   }
-
-  
-
-
 }
-
-
-  
-
-//   Future<Response> updateUser(dynamic formData) async {
-//     try {
-//       final resp = await _dio.put("/api/User/Update", data: formData);
-//       return resp;
-//     } on DioException catch (e) {
-//       if (e.response?.data['Errors'] != null) {
-//         List errors = e.response?.data['Errors'];
-//         throw errors.join(", ");
-//       }
-//       throw e.response?.data['Message'] ?? "Update failed";
-//     }
-//   }
-// }
-  
-
-
-
-
-
-
-
-
-
-
-
-
-    // int numOfHighDevices,
-    // int numOfHomeResident,
-    // double roofArea,
-    // double placeArea,
-    // double lng,
-    // double lat,
-
-          // "NumberOfhighDeviceNumber":numOfHighDevices,
-          // "NumberOfHomeResident" : numOfHomeResident,
-          // "RoofArea":roofArea,
-          // "PlaceArea" : placeArea,
-          // "Lng" : lng, 
-          // "Lat" : lat
-          // Row(
-                //   children: [
-                //     Expanded(
-                //       child: CustomTextfield(
-                //         hintText: "High Devices",
-                //         controller: authController.numOfHighDevicesController,
-                //         keyboardType: TextInputType.number,
-                //       ),
-                //     ),
-                //     const SizedBox(width: 15),
-                //     Expanded(
-                //       child: CustomTextfield(
-                //         hintText: "Residents",
-                //         controller: authController.numOfHomeResidentController,
-                //         keyboardType: TextInputType.number,
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                // const SizedBox(height: 25),
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       child: CustomTextfield(
-                //         hintText: "Roof Area (sq)",
-                //         controller: authController.roofAreaController,
-                //         keyboardType: TextInputType.number,
-                //       ),
-                //     ),
-                //     const SizedBox(width: 15),
-                //     Expanded(
-                //       child: CustomTextfield(
-                //         hintText: "Place Area (sq)",
-                //         controller: authController.placeAreaController,
-                //         keyboardType: TextInputType.number,
-                //       ),
-                //     ),
-                //   ],
-                // ),
