@@ -54,13 +54,13 @@ class MainTabScreen extends StatelessWidget {
               children: [
                 TabButton(
                   onTap: () => controller.selectedTab(4),
-                  title: "المزيد",
+                  title: "Order",
                   icon: "assets/images/tab_more.png",
                   isSelected: controller.selectedTab.value == 4,
                 ),
                 TabButton(
                   onTap: () => controller.selectedTab(3),
-                  title: "الشخصية",
+                  title: "Profile",
                   icon: "assets/images/tab_profile.png",
                   isSelected: controller.selectedTab.value == 3,
                 ),
@@ -69,14 +69,14 @@ class MainTabScreen extends StatelessWidget {
 
                 TabButton(
                   onTap: () => controller.selectedTab(1),
-                  title: "العروض",
+                  title: "History",
                   icon: "assets/images/tab_offer.png",
                   isSelected: controller.selectedTab.value == 1,
                 ),
 
                 TabButton(
                   onTap: () => controller.selectedTab(0),
-                  title: "المنيو",
+                  title: "Requests",
                   icon: "assets/images/tab_menu.png",
                   isSelected: controller.selectedTab.value == 0,
                 ),

@@ -10,7 +10,7 @@ class RequestPanelScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.find<RequestController>();
+    final reqController = Get.find<RequestController>();
 
     return Scaffold(
       backgroundColor: TColor.uiSecondary,
@@ -87,14 +87,7 @@ class RequestPanelScreen extends StatelessWidget {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.start,
                                   children: [
-                                    // Text(
-                                    //   'Let\'s Size Your System',
-                                    //   style: TextStyle(
-                                    //     color: TColor.white,
-                                    //     fontSize: 17,
-                                    //     fontWeight: FontWeight.bold,
-                                    //   ),
-                                    // ),
+                                  
                                     const SizedBox(height: 4),
                                     Text(
                                       'Accurate data ensures the best\nsolar solution for your place.',
@@ -163,13 +156,13 @@ class RequestPanelScreen extends StatelessWidget {
 
                 _buildCard(children: [
                   CustomTextfield(
-                    controller: ctrl.numOfHighDevicesController,
+                    controller: reqController.numOfHighDevicesController,
                     keyboardType: TextInputType.number,
                     hintText: 'Number of High-Power Devices',
                   ),
                   const SizedBox(height: 12),
                   CustomTextfield(
-                    controller: ctrl.numOfHomeResidentController,
+                    controller: reqController.numOfHomeResidentController,
                     keyboardType: TextInputType.number,
                     hintText: 'Number of Home Residents',
                   ),
@@ -183,13 +176,13 @@ class RequestPanelScreen extends StatelessWidget {
 
                 _buildCard(children: [
                   CustomTextfield(
-                    controller: ctrl.roofAreaController,
+                    controller: reqController.roofAreaController,
                     keyboardType: TextInputType.number,
                     hintText: 'Roof Area (m²)',
                   ),
                   const SizedBox(height: 12),
                   CustomTextfield(
-                    controller: ctrl.placeAreaController,
+                    controller: reqController.placeAreaController,
                     keyboardType: TextInputType.number,
                     hintText: 'Place Area (m²)',
                   ),
@@ -205,7 +198,7 @@ class RequestPanelScreen extends StatelessWidget {
                   // Place type dropdown
                   Obx(
                     () => DropdownButtonFormField<int>(
-                      value: ctrl.selectedPlaceTypeCode.value,
+                      value: reqController.selectedPlaceTypeCode.value,
                       dropdownColor: TColor.white,
                       icon: Icon(Icons.keyboard_arrow_down_rounded,
                           color: TColor.primary),
@@ -232,7 +225,7 @@ class RequestPanelScreen extends StatelessWidget {
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 4, vertical: 14),
                       ),
-                      items: ctrl.placeTypeOptions.entries
+                      items: reqController.placeTypeOptions.entries
                           .map(
                             (e) => DropdownMenuItem(
                               value: e.key,
@@ -243,7 +236,7 @@ class RequestPanelScreen extends StatelessWidget {
                           .toList(),
                       onChanged: (val) {
                         if (val != null) {
-                          ctrl.selectedPlaceTypeCode.value = val;
+                          reqController.selectedPlaceTypeCode.value = val;
                         }
                       },
                     ),
@@ -252,7 +245,7 @@ class RequestPanelScreen extends StatelessWidget {
                   Divider(color: TColor.uiVariant, height: 1),
 
                   CustomTextfield(
-                    controller: ctrl.addressController,
+                    controller: reqController.addressController,
                     hintText: 'Street Address',
                   ),
                 ]),
@@ -264,19 +257,19 @@ class RequestPanelScreen extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 Obx(() => GestureDetector(
-                      onTap: ctrl.openMapPicker,
+                      onTap: reqController.openMapPicker,
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: ctrl.locationPicked.value
+                          color: reqController.locationPicked.value
                               ? TColor.primary.withValues(alpha: 0.06)
                               : TColor.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: ctrl.locationPicked.value
+                            color: reqController.locationPicked.value
                                 ? TColor.primary.withValues(alpha: 0.4)
                                 : TColor.uiVariant,
-                            width: ctrl.locationPicked.value ? 1.5 : 1,
+                            width: reqController.locationPicked.value ? 1.5 : 1,
                           ),
                           boxShadow: [
                             BoxShadow(
@@ -295,7 +288,7 @@ class RequestPanelScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
-                                ctrl.locationPicked.value
+                                reqController.locationPicked.value
                                     ? Icons.location_on_rounded
                                     : Icons.add_location_alt_outlined,
                                 color: TColor.primary,
@@ -304,7 +297,7 @@ class RequestPanelScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 14),
                             Expanded(
-                              child: ctrl.locationPicked.value
+                              child: reqController.locationPicked.value
                                   ? Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -319,8 +312,8 @@ class RequestPanelScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 3),
                                         Text(
-                                          '${ctrl.pickedLocation.value.latitude.toStringAsFixed(5)}, '
-                                          '${ctrl.pickedLocation.value.longitude.toStringAsFixed(5)}',
+                                          '${reqController.pickedLocation.value.latitude.toStringAsFixed(5)}, '
+                                          '${reqController.pickedLocation.value.longitude.toStringAsFixed(5)}',
                                           style: TextStyle(
                                             color: TColor.secondaryText,
                                             fontSize: 12,
@@ -338,7 +331,7 @@ class RequestPanelScreen extends StatelessWidget {
                                     ),
                             ),
                             Icon(
-                              ctrl.locationPicked.value
+                              reqController.locationPicked.value
                                   ? Icons.edit_location_alt_outlined
                                   : Icons.chevron_right_rounded,
                               color: TColor.primary,
@@ -367,10 +360,10 @@ class RequestPanelScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: ctrl.isLoading.value
+                      onPressed: reqController.isLoading.value
                           ? null
-                          : ctrl.submitDetails,
-                      child: ctrl.isLoading.value
+                          : reqController.submitDetails,
+                      child: reqController.isLoading.value
                           ? SizedBox(
                               height: 22,
                               width: 22,

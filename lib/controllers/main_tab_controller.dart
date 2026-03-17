@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:solarfusion/screens/home_screen.dart';
+import 'package:solarfusion/screens/past_requests_screen.dart';
 import 'package:solarfusion/screens/request_panel_screen.dart';
 
 import '../screens/placeholder_screen.dart';
@@ -17,7 +18,7 @@ class MainTabController extends GetxController{
       case 0:
         return  PlaceholderScreen();
       case 1:
-        return  PlaceholderScreen();
+        return  PastRequestsScreen();
       case 2:
         return  HomeScreen();
       case 3:

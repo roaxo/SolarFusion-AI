@@ -35,8 +35,10 @@ class MainApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       home: 
-      // SplashScreen(),
-      RequestPanelScreen(),
+      SplashScreen(),
+      // RequestPanelScreen(),
+      
+
 
       theme: ThemeData(
         fontFamily: "Metropolis",
