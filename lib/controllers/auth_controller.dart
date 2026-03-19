@@ -157,7 +157,7 @@ class AuthController extends GetxController {
     try {
       final resp = await authService.verifySignIn(email, pass);
       if (resp.statusCode == 200) {
-        token.value = resp.data['data'].toString();
+        token.value = resp.data['data'];
         currentUserId.value = resp.data['meta']['id'];
 
         //to ensure that the info i available once logged in
@@ -174,6 +174,17 @@ class AuthController extends GetxController {
       return;
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> verifySignout() async {
+    try {
+      final resp = await authService.verifySignout();
+      if (resp.statusCode == 200) {
+        Get.offAll(SignInScreen());
+      }
+    } catch (e) {
+      Get.snackbar("sign out Error", e.toString());
     }
   }
 

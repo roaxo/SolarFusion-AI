@@ -1,8 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:solarfusion/controllers/auth_controller.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/screens/location_picker_screen.dart';
 import 'package:solarfusion/screens/thank_you_screen.dart';
@@ -17,12 +17,15 @@ class RequestController extends GetxController {
   final roofAreaController = TextEditingController();
   final placeAreaController = TextEditingController();
   final addressController = TextEditingController();
+  final reasonController = TextEditingController();
+
   var locationPicked = false.obs;
   var pickedLocation = const LatLng(31.1107, 30.9388).obs;
   var selectedPlaceTypeCode = 0.obs; // 0 = Home, 1 = Factory
   final placeTypeOptions = {0: 'Home', 1: 'Factory'};
 
-  var requestList = <RequestModel>[].obs;
+  var pendingList = <RequestModel>[].obs;
+  var historyList = <RequestModel>[].obs;
   int currentPage = 1;
   var hasNextPage = true;
   var showPending = true.obs;
@@ -73,14 +76,11 @@ class RequestController extends GetxController {
       final resp = await reqService.sendRequest(placeData);
 
       if (resp.statusCode == 200) {
-        // Get.snackbar('Success', 'Request submitted successfully');
-
         Get.bottomSheet(
           const ThankYouScreen(),
           backgroundColor: Colors.transparent,
           isScrollControlled: true,
         );
-      
       }
     } catch (e) {
       print(e.toString());
@@ -93,7 +93,12 @@ class RequestController extends GetxController {
     if (isRefresh) {
       currentPage = 1;
       hasNextPage = true;
-      requestList.clear();
+
+      if (showPending.value) {
+        pendingList.clear();
+      } else {
+        historyList.clear();
+      }
     }
 
     //if it's loading or no more data exsists
@@ -116,9 +121,14 @@ class RequestController extends GetxController {
         final List<RequestModel> newRequests = rewRequests
             .map((item) => RequestModel.fromJson(item))
             .toList();
-        requestList.addAll(newRequests);
-        hasNextPage = paginationData['hasNextPage'];
 
+        if (showPending.value) {
+          pendingList.addAll(newRequests);
+        } else {
+          historyList.addAll(newRequests);
+        }
+
+        hasNextPage = paginationData['hasNextPage'];
         if (hasNextPage) currentPage++;
       }
     } catch (e) {
@@ -132,5 +142,50 @@ class RequestController extends GetxController {
     if (showPending.value == pending) return;
     showPending.value = pending;
     fetchRequests(isRefresh: true);
+  }
+
+  Future<void> sendAccept(int requestId) async {
+    isLoading.value = true;
+    final token = Get.find<AuthController>().token.value;
+    print("REQUEST ID: $requestId");
+    try {
+      print(requestId);
+      final resp = await reqService.acceptRequest(requestId);
+      print(resp);
+
+      if (resp.statusCode == 200) {
+        pendingList.removeWhere((item) => item.id == requestId);
+        Get.snackbar("sent", "request is accepted");
+      }
+    } catch (e) {
+      if (e is DioException) {
+        print("STATUS: ${e.response?.statusCode}");
+        print("SERVER MESSAGE: ${e.response?.data}");
+        print("SENT BODY: ${e.requestOptions.data}");
+        print("SENT HEADERS: ${e.requestOptions.headers}");
+      }
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> sendreject(int requestId, String rejectReason) async {
+    try {
+      final rejectData = {
+        "requestId": requestId,
+        "rejectionReason": rejectReason,
+      };
+      final resp = await reqService.rejectRequest(rejectData);
+      print(resp);
+      if (resp.statusCode == 200) {
+        pendingList.removeWhere((item) => item.id == requestId);
+        reasonController.clear();
+        Get.snackbar("sent", "request is rejected");
+      }
+    } catch (e) {
+      print(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

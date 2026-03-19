@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:solarfusion/widgets/history_card.dart';
+import 'package:solarfusion/widgets/pending_card.dart';
 import 'package:solarfusion/widgets/tab_pill.dart';
 import '../../controllers/request_controller.dart';
 import '../../common/Tcolor.dart';
@@ -129,7 +131,6 @@ class PastRequestsScreen extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            
                             Row(
                               children: [
                                 TabPill(
@@ -147,13 +148,13 @@ class PastRequestsScreen extends StatelessWidget {
                               ],
                             ),
 
-                            const SizedBox(height: 10,),
+                            const SizedBox(height: 15),
 
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  '${reqController.requestList.length} Orders - ',
+                                  '${reqController.pendingList.length} Orders - ',
                                   style: TextStyle(
                                     color: TColor.textDark,
                                     fontSize: 12,
@@ -162,7 +163,7 @@ class PastRequestsScreen extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 Text(
                                   reqController.hasNextPage
-                                      ? 'Scroll down to load more'
+                                      ? 'Scroll to load more'
                                       : 'All requests loaded',
                                   style: TextStyle(
                                     color: TColor.primary,
@@ -172,30 +173,26 @@ class PastRequestsScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-
-
                           ],
                         ),
                       ),
-
                     ),
                   ),
-
-                
                 ],
               ),
             ),
 
             // ── Empty state ────────────────────────────────────────
             Obx(() {
-              if (!reqController.isLoading.value &&
-                  reqController.requestList.isEmpty) {
+              final list = reqController.showPending.value
+                  ? reqController.pendingList
+                  : reqController.historyList;
+              if (!reqController.isLoading.value && list.isEmpty) {
                 return SliverFillRemaining(
                   child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        
                         Icon(
                           Icons.inbox_outlined,
                           size: 64,
@@ -226,21 +223,25 @@ class PastRequestsScreen extends StatelessWidget {
               return const SliverToBoxAdapter(child: SizedBox.shrink());
             }),
 
-            
-
             // ── Request cards ──────────────────────────────────────
-            Obx(
-              () => SliverPadding(
+            Obx(() {
+              final isPending = reqController.showPending.value;
+              final list = isPending
+                  ? reqController.pendingList
+                  : reqController.historyList;
+
+              return SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 70, 20, 8),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (_, i) =>
-                        _RequestCard(request: reqController.requestList[i]),
-                    childCount: reqController.requestList.length,
+                    (_, i) => isPending
+                        ? PendingCard(request: list[i])
+                        : HistoryCard(request: list[i]),
+                    childCount: list.length,
                   ),
                 ),
-              ),
-            ),
+              );
+            }),
 
             // ── Bottom loader / end indicator ──────────────────────
             Obx(() {
@@ -255,7 +256,7 @@ class PastRequestsScreen extends StatelessWidget {
                 );
               }
               if (!reqController.hasNextPage &&
-                  reqController.requestList.isNotEmpty) {
+                  reqController.pendingList.isNotEmpty) {
                 return SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -298,249 +299,5 @@ class PastRequestsScreen extends StatelessWidget {
 }
 
 // ── Request Card ───────────────────────────────────────────────────
-class _RequestCard extends StatelessWidget {
-  final RequestModel request;
-  const _RequestCard({required this.request});
-
-  @override
-  Widget build(BuildContext context) {
-    final statusColor = _statusColor(request.requestStatus);
-
-    return Container(
-      margin: const EdgeInsets.only( bottom: 14),
-      decoration: BoxDecoration(
-        color: TColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // ── Card header ──────────────────────────────────────────
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: TColor.primary.withValues(alpha: 0.05),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(20),
-                topRight: Radius.circular(20),
-              ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: TColor.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(
-                    request.placeType == 'Factory'
-                        ? Icons.factory_outlined
-                        : Icons.home_outlined,
-                    color: TColor.primary,
-                    size: 18,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      request.placeType,
-                      style: TextStyle(
-                        color: TColor.textDark,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
-                    ),
-                    Text(
-                      'Request #${request.id}',
-                      style: TextStyle(
-                        color: TColor.secondaryText,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                // Status badge
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: statusColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        request.requestStatus,
-                        style: TextStyle(
-                          color: statusColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // ── Card body ────────────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    _InfoTile(
-                      icon: Icons.devices_other_outlined,
-                      label: 'High Devices',
-                      value: '${request.numberOfHighDevices}',
-                    ),
-                    _InfoTile(
-                      icon: Icons.people_outline_rounded,
-                      label: 'Residents',
-                      value: '${request.numberOfHomeResidents}',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    _InfoTile(
-                      icon: Icons.roofing_outlined,
-                      label: 'Roof Area',
-                      value: '${request.roofArea} m²',
-                    ),
-                    _InfoTile(
-                      icon: Icons.square_foot_outlined,
-                      label: 'Place Area',
-                      value: '${request.placeArea} m²',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 14,
-                      color: TColor.primary,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        request.address,
-                        style: TextStyle(
-                          color: TColor.secondaryText,
-                          fontSize: 13,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                if (request.approvedDate != null) ...[
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.check_circle_outline,
-                        size: 14,
-                        color: Colors.green[600],
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Approved on ${DateFormat('MMM d, yyyy').format(request.approvedDate!)}',
-                        style: TextStyle(
-                          color: Colors.green[600],
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Color _statusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'approved':
-        return Colors.green;
-      case 'rejected':
-        return Colors.red;
-      case 'pending':
-        return Colors.orange;
-      default:
-        return Colors.blueGrey;
-    }
-  }
-}
 
 // ── Info tile ──────────────────────────────────────────────────────
-class _InfoTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  const _InfoTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Row(
-        children: [
-          Icon(icon, size: 14, color: TColor.primary),
-          const SizedBox(width: 6),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: TextStyle(color: TColor.placeholder, fontSize: 11),
-              ),
-              Text(
-                value,
-                style: TextStyle(
-                  color: TColor.textDark,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}

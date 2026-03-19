@@ -17,10 +17,10 @@ class ThankYouScreen extends StatelessWidget {
       width: media.width,
       decoration: BoxDecoration(
         color: TColor.white,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,

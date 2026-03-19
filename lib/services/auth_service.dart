@@ -179,10 +179,13 @@ class AuthService extends GetxService {
     }
   }
 
+ Future<Response> verifySignout() async{
+    return _dio.post("/api/Authentication/Logout");
+ }
+ 
   Future<Response> getUserById(int id) async {
     try {
       final resp = await _dio.get("/api/User/GetById/$id");
-      print(resp.data);
       return resp;
     } on DioException catch (e) {
       print("Get User Error: ${e.response?.data}");

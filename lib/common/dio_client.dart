@@ -7,8 +7,8 @@ class DioClient {
     final dio = Dio(
       BaseOptions(
         baseUrl: "https://renewenergy.runasp.net",
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
+        connectTimeout: const Duration(seconds: 20),
+        receiveTimeout: const Duration(seconds: 20),
       ),
     );
     dio.interceptors.add(

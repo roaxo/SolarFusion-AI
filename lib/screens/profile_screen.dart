@@ -60,9 +60,9 @@ class ProfileScreen extends GetView<AuthController> {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: IconButton(
-                                  icon: Icon(Icons.settings_outlined,
+                                  icon: Icon(Icons.logout_outlined,
                                       color: TColor.white),
-                                  onPressed: () {},
+                                  onPressed: () => controller.verifySignout()
                                 ),
                               ),
                             ],
