@@ -9,8 +9,6 @@ class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    var media = MediaQuery.of(context).size;
-
     return Scaffold(
       backgroundColor: const Color(0xffffffff),
       body: Stack(

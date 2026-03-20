@@ -70,7 +70,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 RoundButton(
                   onTap: () {
-                    authController.verifySignIn();
+                    authController.signIn();
                   },
                   title: "Sign In",
                 ),

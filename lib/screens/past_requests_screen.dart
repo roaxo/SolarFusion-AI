@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:solarfusion/widgets/history_card.dart';
 import 'package:solarfusion/widgets/pending_card.dart';
 import 'package:solarfusion/widgets/tab_pill.dart';
 import '../../controllers/request_controller.dart';
 import '../../common/Tcolor.dart';
-import '../../models/request_model.dart';
 
 class PastRequestsScreen extends StatelessWidget {
   const PastRequestsScreen({super.key});

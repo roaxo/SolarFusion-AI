@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import '../../controllers/request_controller.dart';
 import '../../widgets/custom_textfield.dart';
 import '../../common/Tcolor.dart';
-import 'location_picker_screen.dart';
 
 class RequestPanelScreen extends StatelessWidget {
   const RequestPanelScreen({super.key});

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../screens/home_screen.dart';
 import '../screens/sign_up_screen.dart';
 
 class OnBoardController extends GetxController {
