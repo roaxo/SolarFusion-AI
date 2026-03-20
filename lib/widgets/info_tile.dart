@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:solarfusion/common/Tcolor.dart';
 
-class InfoTIle extends StatelessWidget {
+class InfoTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final String value;
-  const InfoTIle({
+  const InfoTile({
     required this.icon,
     required this.label,
     required this.value,

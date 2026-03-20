@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:solarfusion/screens/home_screen.dart';
+import 'package:solarfusion/screens/panel_screen.dart';
 import 'package:solarfusion/screens/past_requests_screen.dart';
 import 'package:solarfusion/screens/request_panel_screen.dart';
 
@@ -16,7 +17,7 @@ class MainTabController extends GetxController{
   Widget get currentPage {
     switch (selectedTab.value) {
       case 0:
-        return  PlaceholderScreen();
+        return  PanelScreen();
       case 1:
         return  PastRequestsScreen();
       case 2:

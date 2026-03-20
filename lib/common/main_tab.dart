@@ -69,14 +69,14 @@ class MainTabScreen extends StatelessWidget {
 
                 TabButton(
                   onTap: () => controller.selectedTab(1),
-                  title: "History",
+                  title: "Requests",
                   icon: "assets/images/tab_offer.png",
                   isSelected: controller.selectedTab.value == 1,
                 ),
 
                 TabButton(
                   onTap: () => controller.selectedTab(0),
-                  title: "Requests",
+                  title: "Panels",
                   icon: "assets/images/tab_menu.png",
                   isSelected: controller.selectedTab.value == 0,
                 ),

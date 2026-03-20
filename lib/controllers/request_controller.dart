@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:solarfusion/controllers/auth_controller.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/screens/location_picker_screen.dart';
 import 'package:solarfusion/screens/thank_you_screen.dart';
@@ -29,6 +28,8 @@ class RequestController extends GetxController {
   int currentPage = 1;
   var hasNextPage = true;
   var showPending = true.obs;
+
+
 
   @override
   void onClose() {
@@ -146,12 +147,12 @@ class RequestController extends GetxController {
 
   Future<void> sendAccept(int requestId) async {
     isLoading.value = true;
-    final token = Get.find<AuthController>().token.value;
-    print("REQUEST ID: $requestId");
+    // final token = Get.find<AuthController>().token.value;
+    // print("REQUEST ID: $requestId");
     try {
-      print(requestId);
+      // print(requestId);
       final resp = await reqService.acceptRequest(requestId);
-      print(resp);
+      // print(resp);
 
       if (resp.statusCode == 200) {
         pendingList.removeWhere((item) => item.id == requestId);
@@ -160,9 +161,6 @@ class RequestController extends GetxController {
     } catch (e) {
       if (e is DioException) {
         print("STATUS: ${e.response?.statusCode}");
-        print("SERVER MESSAGE: ${e.response?.data}");
-        print("SENT BODY: ${e.requestOptions.data}");
-        print("SENT HEADERS: ${e.requestOptions.headers}");
       }
     } finally {
       isLoading.value = false;
@@ -188,4 +186,7 @@ class RequestController extends GetxController {
       isLoading.value = false;
     }
   }
+
+
+
 }

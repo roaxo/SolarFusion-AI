@@ -119,12 +119,12 @@ class HistoryCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    InfoTIle(
+                    InfoTile(
                       icon: Icons.devices_other_outlined,
                       label: 'High Devices',
                       value: '${request.numberOfHighDevices}',
                     ),
-                    InfoTIle(
+                    InfoTile(
                       icon: Icons.people_outline_rounded,
                       label: 'Residents',
                       value: '${request.numberOfHomeResidents}',
@@ -134,12 +134,12 @@ class HistoryCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    InfoTIle(
+                    InfoTile(
                       icon: Icons.roofing_outlined,
                       label: 'Roof Area',
                       value: '${request.roofArea} m²',
                     ),
-                    InfoTIle(
+                    InfoTile(
                       icon: Icons.square_foot_outlined,
                       label: 'Place Area',
                       value: '${request.placeArea} m²',

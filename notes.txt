@@ -1,7 +1,11 @@
 roaakhelghandour@gmail.com
 12Rz#$567
 
+mohamedaboelez334@gmail.com
+Mohamed.123
+
 token -dio exception
 login token registriation
-add circular loading to past requests screen
 refacror AuthService & AuthController
+placeType endpoint
+

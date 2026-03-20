@@ -2,8 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:solarfusion/common/dio_client.dart';
+import 'package:solarfusion/controllers/panel_controller.dart';
 import 'package:solarfusion/controllers/request_controller.dart';
 import 'package:solarfusion/screens/request_panel_screen.dart';
+import 'package:solarfusion/services/panel_service.dart';
 import 'package:solarfusion/services/request_service.dart';
 import 'common/Tcolor.dart';
 import 'screens/OTP_reset_screen.dart';
@@ -17,10 +19,17 @@ import 'controllers/auth_controller.dart';
 
 void main() {
   Get.put<Dio>(DioClient.createDio());
+
   Get.put(AuthService(Get.find<Dio>()));
-  Get.put(RequestService(Get.find<Dio>()));
   Get.put(AuthController());
+
+  Get.put(RequestService(Get.find<Dio>()));
   Get.put(RequestController());
+
+  Get.put(PanelService(Get.find<Dio>()));
+    Get.put(PanelController());
+
+
 
   // Get.lazyPut(() => AuthService(Get.find<Dio>()));
   // Get.lazyPut(() => RequestService(Get.find<Dio>()));
