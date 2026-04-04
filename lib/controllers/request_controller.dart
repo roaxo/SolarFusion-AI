@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:solarfusion/controllers/auth_controller.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/screens/location_picker_screen.dart';
 import 'package:solarfusion/screens/thank_you_screen.dart';
@@ -29,8 +30,6 @@ class RequestController extends GetxController {
   var hasNextPage = true;
   var showPending = true.obs;
 
-
-
   @override
   void onClose() {
     numOfHighDevicesController.dispose();
@@ -44,7 +43,8 @@ class RequestController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchRequests();
+    final token = Get.find<AuthController>().token.value;
+    if (token.isNotEmpty) fetchRequests();
   }
 
   Future<void> openMapPicker() async {
@@ -186,7 +186,4 @@ class RequestController extends GetxController {
       isLoading.value = false;
     }
   }
-
-
-
 }

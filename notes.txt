@@ -4,8 +4,10 @@ roaakhelghandour@gmail.com
 mohamedaboelez334@gmail.com
 Mohamed.123
 
-token -dio exception
 login token registriation
-refacror AuthService & AuthController
 placeType endpoint
+dark mode/light mode switch
+animation
+apk link
+better error ui
 

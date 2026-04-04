@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:solarfusion/controllers/auth_controller.dart';
 import 'package:solarfusion/models/panel_model.dart';
 import 'package:solarfusion/services/panel_service.dart';
 
@@ -24,7 +25,8 @@ class PanelController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchPanels();
+    final token = Get.find<AuthController>().token.value;
+    if (token.isNotEmpty) fetchPanels();
   }
 
   Future<void> fetchPanels({bool isRefresh = false}) async {
@@ -93,24 +95,23 @@ class PanelController extends GetxController {
     }
   }
 
-    Future<void> deletePanel(int requestId) async {
-      isLoading.value = true;
-      // final token = Get.find<AuthController>().token.value;
-      // print("REQUEST ID: $requestId");
-      try {
-        // print(requestId);
-        final resp = await panelService.deletePanel(requestId);
-        // print(resp);
+  Future<void> deletePanel(int requestId) async {
+    isLoading.value = true;
+    // final token = Get.find<AuthController>().token.value;
+    // print("REQUEST ID: $requestId");
+    try {
+      // print(requestId);
+      final resp = await panelService.deletePanel(requestId);
+      // print(resp);
 
-        if (resp.statusCode == 200) {
-          panelList.removeWhere((item) => item.id == requestId);
-          Get.snackbar("sent", "panel is deleted");
-        }
-      } catch (e) {
-        print(e.toString());
-      
-      } finally {
-        isLoading.value = false;
+      if (resp.statusCode == 200) {
+        panelList.removeWhere((item) => item.id == requestId);
+        Get.snackbar("sent", "panel is deleted");
       }
+    } catch (e) {
+      print(e.toString());
+    } finally {
+      isLoading.value = false;
     }
+  }
 }

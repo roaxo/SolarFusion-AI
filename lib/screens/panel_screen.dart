@@ -13,7 +13,8 @@ class PanelScreen extends StatelessWidget {
     final scrollController = ScrollController();
 
     scrollController.addListener(() {
-      final nearBottom = scrollController.position.pixels >=
+      final nearBottom =
+          scrollController.position.pixels >=
           scrollController.position.maxScrollExtent - 200;
       if (nearBottom) panelCpntroller.fetchPanels();
     });
@@ -26,7 +27,6 @@ class PanelScreen extends StatelessWidget {
         child: CustomScrollView(
           controller: scrollController,
           slivers: [
-            // ── Hero Header ────────────────────────────────────────
             SliverToBoxAdapter(
               child: Stack(
                 clipBehavior: Clip.none,
@@ -53,13 +53,16 @@ class PanelScreen extends StatelessWidget {
                                   child: Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: TColor.white
-                                          .withValues(alpha: 0.2),
-                                      borderRadius:
-                                          BorderRadius.circular(12),
+                                      color: TColor.white.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: Icon(Icons.arrow_back_ios_new,
-                                        color: TColor.white, size: 18),
+                                    child: Icon(
+                                      Icons.arrow_back_ios_new,
+                                      color: TColor.white,
+                                      size: 18,
+                                    ),
                                   ),
                                 ),
                                 const Spacer(),
@@ -74,18 +77,22 @@ class PanelScreen extends StatelessWidget {
                                 const Spacer(),
                                 // Refresh button
                                 GestureDetector(
-                                  onTap: () =>
-                                      panelCpntroller.fetchPanels(isRefresh: true),
+                                  onTap: () => panelCpntroller.fetchPanels(
+                                    isRefresh: true,
+                                  ),
                                   child: Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: TColor.white
-                                          .withValues(alpha: 0.2),
-                                      borderRadius:
-                                          BorderRadius.circular(12),
+                                      color: TColor.white.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: Icon(Icons.refresh_rounded,
-                                        color: TColor.white, size: 18),
+                                    child: Icon(
+                                      Icons.refresh_rounded,
+                                      color: TColor.white,
+                                      size: 18,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -96,38 +103,30 @@ class PanelScreen extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                    color: TColor.white
-                                        .withValues(alpha: 0.15),
-                                    borderRadius:
-                                        BorderRadius.circular(14),
+                                    color: TColor.white.withValues(alpha: 0.15),
+                                    borderRadius: BorderRadius.circular(14),
                                   ),
-                                  child: Icon(Icons.list_alt_rounded,
-                                      color: TColor.white, size: 26),
+                                  child: Icon(
+                                    Icons.list_alt_rounded,
+                                    color: TColor.white,
+                                    size: 26,
+                                  ),
                                 ),
                                 const SizedBox(width: 12),
-                                Obx(() => Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Panels Installed',
-                                          style: TextStyle(
-                                            color: TColor.white,
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          '${panelCpntroller.panelList.length} loaded · pull to refresh',
-                                          style: TextStyle(
-                                            color: TColor.white
-                                                .withValues(alpha: 0.8),
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ],
-                                    )),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Panels Installed',
+                                      style: TextStyle(
+                                        color: TColor.white,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                  ],
+                                ),
                               ],
                             ),
                           ],
@@ -140,47 +139,54 @@ class PanelScreen extends StatelessWidget {
                     bottom: -18,
                     left: 24,
                     right: 24,
-                    child: Obx(() => Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 10),
-                          decoration: BoxDecoration(
-                            color: TColor.white,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.08),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4),
+                    child: Obx(
+                      () => Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: TColor.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.08),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: panelCpntroller.hasNextPg.value
+                                    ? Colors.orange
+                                    : Colors.green,
+                                shape: BoxShape.circle,
                               ),
-                            ],
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: panelCpntroller.hasNextPg.value
-                                      ? Colors.orange
-                                      : Colors.green,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
+                            ),
+                            const SizedBox(width: 8),
+                            Obx(
+                              () => Text(
                                 panelCpntroller.hasNextPg.value
                                     ? 'Scroll down to load more'
-                                    : 'All Panels loaded',
+                                    : '${panelCpntroller.panelList.length} loaded · pull to refresh',
+
                                 style: TextStyle(
                                   color: TColor.primary,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                            ],
-                          ),
-                        )),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -188,14 +194,18 @@ class PanelScreen extends StatelessWidget {
 
             // ── Empty state ────────────────────────────────────────
             Obx(() {
-              if (!panelCpntroller.isLoading.value && panelCpntroller.panelList.isEmpty) {
+              if (!panelCpntroller.isLoading.value &&
+                  panelCpntroller.panelList.isEmpty) {
                 return SliverFillRemaining(
                   child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.inbox_outlined,
-                            size: 64, color: TColor.placeholder),
+                        Icon(
+                          Icons.inbox_outlined,
+                          size: 64,
+                          color: TColor.placeholder,
+                        ),
                         const SizedBox(height: 12),
                         Text(
                           'No panels yet',
@@ -209,7 +219,9 @@ class PanelScreen extends StatelessWidget {
                         Text(
                           'Pull down to refresh',
                           style: TextStyle(
-                              color: TColor.secondaryText, fontSize: 13),
+                            color: TColor.secondaryText,
+                            fontSize: 13,
+                          ),
                         ),
                       ],
                     ),
@@ -219,16 +231,17 @@ class PanelScreen extends StatelessWidget {
               return const SliverToBoxAdapter(child: SizedBox.shrink());
             }),
 
-            Obx(() => SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 40, 20, 8),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (_, i) =>
-                        PanelCard(panel: panelCpntroller.panelList[i]),
-                      childCount: panelCpntroller.panelList.length,
-                    ),
+            Obx(
+              () => SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 40, 20, 8),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (_, i) => PanelCard(panel: panelCpntroller.panelList[i]),
+                    childCount: panelCpntroller.panelList.length,
                   ),
-                )),
+                ),
+              ),
+            ),
 
             // ── Bottom loader / end indicator ──────────────────────
             Obx(() {
@@ -242,7 +255,8 @@ class PanelScreen extends StatelessWidget {
                   ),
                 );
               }
-              if (!panelCpntroller.hasNextPg.value && panelCpntroller.panelList.isNotEmpty) {
+              if (!panelCpntroller.hasNextPg.value &&
+                  panelCpntroller.panelList.isNotEmpty) {
                 return SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -251,20 +265,24 @@ class PanelScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Divider(
-                              color: TColor.uiVariant,
-                              indent: 40,
-                              endIndent: 12),
+                            color: TColor.uiVariant,
+                            indent: 40,
+                            endIndent: 12,
+                          ),
                         ),
                         Text(
                           'You\'re all caught up',
                           style: TextStyle(
-                              color: TColor.placeholder, fontSize: 12),
+                            color: TColor.placeholder,
+                            fontSize: 12,
+                          ),
                         ),
                         Expanded(
                           child: Divider(
-                              color: TColor.uiVariant,
-                              indent: 12,
-                              endIndent: 40),
+                            color: TColor.uiVariant,
+                            indent: 12,
+                            endIndent: 40,
+                          ),
                         ),
                       ],
                     ),
@@ -279,7 +297,3 @@ class PanelScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-

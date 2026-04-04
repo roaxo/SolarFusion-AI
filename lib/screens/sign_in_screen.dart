@@ -32,7 +32,7 @@ class _SignInScreenState extends State<SignInScreen> {
               children: [
                 // SizedBox(height: 15),
                 Text(
-                  "Hey There!",
+                  "Solar Fusion",
                   style: TextStyle(
                     color: TColor.primaryText,
                     fontSize: 30,
@@ -41,7 +41,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  "Enter your Data to start your Solar Energy Journey ",
+                  "Enter your Data to start your Solar Energy Journey! ",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: TColor.secondaryText,

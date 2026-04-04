@@ -30,7 +30,6 @@ class PanelCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // ── Card header ─────────────────────────────────────────
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
@@ -42,7 +41,6 @@ class PanelCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Solar panel icon
                 Container(
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
@@ -259,78 +257,81 @@ class PanelCard extends StatelessWidget {
                 Divider(color: TColor.uiVariant, height: 1),
                 const SizedBox(height: 12),
 
-                Row(
+Obx(() {
+  final isLoading = panelController.isLoading.value;
+
+  return Row(
+    children: [
+      // Delete Button
+      Expanded(
+        child: GestureDetector(
+          // Disable tap if already loading
+          onTap: isLoading ? null : () => panelController.deletePanel(panel.id),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(
+              color: Colors.red.withValues(alpha: isLoading ? 0.02 : 0.07),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.red.withValues(alpha: 0.25)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.close_rounded, color: Colors.red[600], size: 16),
+                const SizedBox(width: 6),
+                Text(
+                  'Delete',
+                  style: TextStyle(
+                    color: Colors.red[600],
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(width: 10),
+      // Update Button
+      Expanded(
+        child: GestureDetector(
+          onTap: isLoading ? null : () => Get.to(() => UpdatePanelScreen(panel: panel)),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(
+              color: TColor.btnHigh.withValues(alpha: isLoading ? 0.5 : 1.0),
+              border: Border.all(color: TColor.primary),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: isLoading 
+              ? SizedBox(
+                  height: 16, 
+                  width: 16, 
+                  child: CircularProgressIndicator(strokeWidth: 2, color: TColor.primary)
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Reject button
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: Colors.red.withValues(alpha: 0.07),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: Colors.red.withValues(alpha: 0.25),
-                          ),
-                        ),
-                        child: GestureDetector(
-                          onTap: () => panelController.deletePanel(panel.id),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.close_rounded,
-                                color: Colors.red[600],
-                                size: 16,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Delete',
-                                style: TextStyle(
-                                  color: Colors.red[600],
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    // Approve button
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => Get.to(UpdatePanelScreen(panel:panel,)),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          decoration: BoxDecoration(
-                            color: TColor.btnHigh,
-                            border: Border.all(color: TColor.primary),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.update_outlined,
-                                color: TColor.primary,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Update',
-                                style: TextStyle(
-                                  color: TColor.primaryText,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                    Icon(Icons.update_outlined, color: TColor.primary),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Update',
+                      style: TextStyle(
+                        color: TColor.primaryText,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
                       ),
                     ),
                   ],
                 ),
+          ),
+        ),
+      ),
+    ],
+  );
+}),
+              
               ],
             ),
           ),

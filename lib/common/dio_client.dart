@@ -23,7 +23,9 @@ class DioClient {
           return handler.next(options);
         },
         onError: (DioException e, handler) {
-          // Global error handling (e.g., redirect to login on 401)
+          print("❌ FAILED URL: ${e.requestOptions.uri}");
+          print("❌ STATUS: ${e.response?.statusCode}");
+          print("❌ TOKEN SENT: ${e.requestOptions.headers['Authorization']}");
           return handler.next(e);
         },
       ),

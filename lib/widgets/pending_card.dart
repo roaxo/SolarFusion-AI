@@ -184,8 +184,8 @@ class PendingCard extends StatelessWidget {
                         onTap: reqController.isLoading.value
                             ? null
                             : _showReasonPopup,
-                        child: Obx(
-                          () => Container(
+                        child:
+                           Container(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
                               color: Colors.red.withValues(alpha: 0.07),
@@ -214,7 +214,7 @@ class PendingCard extends StatelessWidget {
                                     ],
                                   ),
                           ),
-                        ),
+                      
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -226,8 +226,8 @@ class PendingCard extends StatelessWidget {
                             : () {
                                 reqController.sendAccept(request.id);
                               },
-                        child: Obx(
-                          () => Container(
+                        child: 
+                           Container(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
                               color: const Color.fromARGB(
@@ -283,7 +283,7 @@ class PendingCard extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                          ),
+                        
                         ),
                       ),
                     ),

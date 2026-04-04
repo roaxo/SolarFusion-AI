@@ -145,10 +145,9 @@ class ProfileScreen extends GetView<AuthController> {
               ),
             ),
 
-            // ── Name & Role chip ─────────────────────────────────────
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.only(top: 68, bottom: 8),
+                padding: const EdgeInsets.only(top: 68, bottom: 16),
                 child: Column(
                   children: [
                     Text(
@@ -195,7 +194,7 @@ class ProfileScreen extends GetView<AuthController> {
             SliverToBoxAdapter(
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
                 child: Row(
                   children: [
                     Container(
@@ -216,12 +215,13 @@ class ProfileScreen extends GetView<AuthController> {
                         letterSpacing: 0.2,
                       ),
                     ),
+
                   ],
                 ),
               ),
+              
             ),
 
-            // ── Fields ────────────────────────────────────────────────
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               sliver: SliverList(

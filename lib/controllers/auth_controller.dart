@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:solarfusion/controllers/panel_controller.dart';
+import 'package:solarfusion/controllers/request_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/user_model.dart';
 import '../screens/OTP_reset_screen.dart';
@@ -220,6 +222,9 @@ class AuthController extends GetxController {
         Get.snackbar('Password', 'Reset successful');
         txtPass.clear();
         txtConfPass.clear();
+
+        Get.find<RequestController>().fetchRequests();
+        Get.find<PanelController>().fetchPanels();
         Get.offAll(() => const SignInScreen());
       }
     } catch (e) {
