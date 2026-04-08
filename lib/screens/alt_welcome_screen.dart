@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:solarfusion/common/theme.dart';
 import 'package:solarfusion/screens/alt_sign_in_screen.dart';
 import 'package:solarfusion/screens/alt_sign_up_screen.dart';
-import 'package:solarfusion/screens/sign_in_screen.dart';
 import 'package:solarfusion/widgets/custom_scaffold.dart';
 import 'package:solarfusion/widgets/welcome_button.dart';
 

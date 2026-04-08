@@ -45,7 +45,7 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.fade,
       transitionDuration: const Duration(milliseconds: 400),
-      home: AltWelcomeScreen(),
+      home: SplashScreen(),
 
       // SplashScreen(),
       // RequestPanelScreen(),

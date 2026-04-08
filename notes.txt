@@ -5,7 +5,6 @@ mohamedaboelez334@gmail.com
 Mohamed.123
 
 login token registriation
-placeType endpoint
 dark mode/light mode switch
 
 animation
