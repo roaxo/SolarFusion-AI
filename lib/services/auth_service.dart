@@ -58,7 +58,7 @@ class AuthService extends GetxService {
       'UserName': userName,
       'Email': email,
       'PhoneNumber': phoneNumber,
-      'password': password,
+      'Password': password,
       'ConfirmPassword': confirmPassword,
       if (imagePath != null && imagePath.isNotEmpty)
         'ProfileimageFile': await MultipartFile.fromFile(

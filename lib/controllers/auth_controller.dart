@@ -103,10 +103,6 @@ class AuthController extends GetxController {
     final pass = passController.text.trim();
     final confPass = confPassController.text.trim();
 
-    if ([name, userName, email, phone, pass].any((f) => f.isEmpty)) {
-      Get.snackbar('Error', 'Please fill in all required fields');
-      return;
-    }
     if (pass != confPass) {
       Get.snackbar('Error', 'Passwords do not match');
       return;
@@ -123,6 +119,7 @@ class AuthController extends GetxController {
         confirmPassword: confPass,
         imagePath: profileImage.value?.path,
       );
+
       if (resp.statusCode == 200) {
         Get.snackbar('Success', 'Account created successfully!');
         Get.offAll(() => OtpSignupScreen());
@@ -179,17 +176,14 @@ class AuthController extends GetxController {
   }
 
   Future<void> verifySignUpOTP() async {
-    if (otpCode.value.length < 6) {
-      Get.snackbar('Error', 'Please enter the full 6-digit code');
-      return;
-    }
+   
     isLoading.value = true;
     try {
       final resp = await _authService.sendSignUpOTP(
         emailController.text.trim(),
         otpCode.value,
       );
-      if (resp.statusCode == 200) Get.off(() => HomeScreen());
+      if (resp.statusCode == 200) Get.off(() => MainTabScreen());
     } catch (e) {
       Get.snackbar('Verification Failed', e.toString());
     } finally {

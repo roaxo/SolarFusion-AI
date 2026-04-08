@@ -7,7 +7,45 @@ Mohamed.123
 login token registriation
 placeType endpoint
 dark mode/light mode switch
+
 animation
-apk link
 better error ui
+apk link
+
+
+remove the top bit where the wifi/battary is showing
+dark mode/light mode switch
+add animation in splash screen
+fix the token bugs
+localization
+change the colors - same as website (same identity)
+
+//panel requests
+make container more sharp
+fix the pop up menu
+
+//update
+remove title and add the name
+
+//panel order
+leave top still
+
+
+wednesday
+
+token debug
+light : white, blue | dark: black, blue
+splash model
+colors
+fix top position
+
+
+
+
+
+extract the white container
+
+IMPORTANT:
+fix the sign uo flow
+
 

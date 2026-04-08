@@ -25,6 +25,8 @@ class DioClient {
         onError: (DioException e, handler) {
           print("❌ FAILED URL: ${e.requestOptions.uri}");
           print("❌ STATUS: ${e.response?.statusCode}");
+          print('❌ ERROR BODY: ${e.response?.data}');
+
           print("❌ TOKEN SENT: ${e.requestOptions.headers['Authorization']}");
           return handler.next(e);
         },
