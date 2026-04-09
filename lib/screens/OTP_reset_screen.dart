@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_pin_field/otp_pin_field.dart';
-import '../common/Tcolor.dart';
 import '../controllers/auth_controller.dart';
 
 class OtpResetScreen extends StatelessWidget {
@@ -13,8 +12,10 @@ class OtpResetScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String email = authController.txtEmail.text.trim();
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xffffffff),
+      backgroundColor: colorScheme.surface,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -25,7 +26,7 @@ class OtpResetScreen extends StatelessWidget {
                 Text(
                   "Verification",
                   style: TextStyle(
-                    color: TColor.primaryText,
+                    color: colorScheme.onSurface,
                     fontSize: 30,
                     fontWeight: FontWeight.w800,
                   ),
@@ -35,7 +36,7 @@ class OtpResetScreen extends StatelessWidget {
                   "We have sent an OTP to your email",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: TColor.secondaryText,
+                    color: colorScheme.tertiary,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
@@ -45,7 +46,7 @@ class OtpResetScreen extends StatelessWidget {
                   email,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -66,17 +67,22 @@ class OtpResetScreen extends StatelessWidget {
                   fieldWidth: 42,
                   fieldHeight: 55,
                   otpPinFieldStyle: OtpPinFieldStyle(
+                    // Default state
                     defaultFieldBorderColor: Colors.transparent,
-                    activeFieldBorderColor: TColor.primary,
-                    defaultFieldBackgroundColor: TColor.textfield,
-                    activeFieldBackgroundColor: TColor.textfield,
+                    defaultFieldBackgroundColor: colorScheme.secondary.withOpacity(0.1),
+                    
+                    // Active state
+                    activeFieldBorderColor: colorScheme.primary,
+                    activeFieldBackgroundColor: colorScheme.surface,
+                    
+                    // Text style
+                    fieldPadding: 10,
                   ),
                   maxLength: 6,
                   showCursor: true,
-                  cursorColor: TColor.primary,
+                  cursorColor: colorScheme.primary,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  otpPinFieldDecoration:
-                      OtpPinFieldDecoration.defaultPinBoxDecoration,
+                  otpPinFieldDecoration: OtpPinFieldDecoration.defaultPinBoxDecoration,
                 ),
 
                 const SizedBox(height: 60),
@@ -91,15 +97,16 @@ class OtpResetScreen extends StatelessWidget {
                       Text(
                         "Didn't Receive? ",
                         style: TextStyle(
-                          color: TColor.secondaryText,
+                          color: colorScheme.tertiary,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
+                      const SizedBox(width: 5),
                       Text(
                         "Click Here",
                         style: TextStyle(
-                          color: TColor.primary,
+                          color: colorScheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),

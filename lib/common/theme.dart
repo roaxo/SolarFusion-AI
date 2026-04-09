@@ -8,28 +8,28 @@ const lightColorScheme = ColorScheme(
   onSecondary: Color(0xFFFFFFFF),
   error: Color(0xFFBA1A1A),
   onError: Color(0xFFFFFFFF),
-  background: Color(0xFFFCFDF6),
-  onBackground: Color(0xFF1A1C18),
-  shadow: Color(0xFF000000),
-  outlineVariant: Color(0xFFC2C8BC),
-  surface: Color(0xff999999),
+  surface: Color(0xFFFCFDF6), //textfeild
   onSurface: Color(0xFF1A1C18),
+  shadow: Color(0xFF000000),
+  outlineVariant: Color(0xFFC2C8BC), //uiVarient
+  tertiary: Color(0xff999999), //placholder
+  onTertiary: Color(0xFF1A1C18),
 );
 
 const darkColorScheme = ColorScheme(
   brightness: Brightness.dark,
-  primary: Color(0xFF416FDF),
+  primary: Color(0xFF6B9AFF), // slightly lighter blue for dark bg
   onPrimary: Color(0xFFFFFFFF),
   secondary: Color(0xFF6EAEE7),
   onSecondary: Color(0xFFFFFFFF),
-  error: Color(0xFFBA1A1A),
+  error: Color(0xFFCF6679),
   onError: Color(0xFFFFFFFF),
-  background: Color(0xFFFCFDF6),
-  onBackground: Color(0xFF1A1C18),
   shadow: Color(0xFF000000),
-  outlineVariant: Color(0xFFC2C8BC),
-  surface: Color(0xFFF9FAF3),
-  onSurface: Color(0xFF1A1C18),
+  outlineVariant: Color(0xFF3A3D42), // darker dividers
+  surface: Color(0xFF1E1E2A), // dark background
+  onSurface: Color(0xFFE3E3E8), // light text on dark bg
+  tertiary: Color(0xFF8A8A9A), // muted placeholder
+  onTertiary: Color(0xFFE3E3E8),
 );
 
 ThemeData lightMode = ThemeData(
@@ -38,18 +38,14 @@ ThemeData lightMode = ThemeData(
   colorScheme: lightColorScheme,
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(
-        lightColorScheme.primary, // Slightly darker shade for the button
+      backgroundColor: WidgetStateProperty.all<Color>(lightColorScheme.primary),
+      foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
+      elevation: WidgetStateProperty.all<double>(5.0),
+      padding: WidgetStateProperty.all<EdgeInsets>(
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       ),
-      foregroundColor:
-          MaterialStateProperty.all<Color>(Colors.white), // text color
-      elevation: MaterialStateProperty.all<double>(5.0), // shadow
-      padding: MaterialStateProperty.all<EdgeInsets>(
-          const EdgeInsets.symmetric(horizontal: 20, vertical: 18)),
-      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16), // Adjust as needed
-        ),
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
   ),
@@ -59,4 +55,17 @@ ThemeData darkMode = ThemeData(
   useMaterial3: true,
   brightness: Brightness.dark,
   colorScheme: darkColorScheme,
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ButtonStyle(
+      backgroundColor: WidgetStateProperty.all<Color>(darkColorScheme.primary),
+      foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
+      elevation: WidgetStateProperty.all<double>(5.0),
+      padding: WidgetStateProperty.all<EdgeInsets>(
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      ),
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
+  ),
 );

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../common/Tcolor.dart';
-
 class DropdownGovernate extends StatelessWidget {
   DropdownGovernate({super.key});
   @override
@@ -46,27 +44,35 @@ class DropdownGovernate extends StatelessWidget {
           borderRadius: BorderRadius.circular(25),
           border: Border.all(
             color: selectedGovern.value.isNotEmpty
-                ? TColor.primary
-                : const Color.fromARGB(0, 12, 7, 7),
+                ? Theme.of(context).colorScheme.primary
+                : Colors.transparent,
             width: 1.2,
           ),
         ),
+
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: DropdownButtonHideUnderline(
           child: DropdownButtonFormField<String>(
             isExpanded: true,
             menuMaxHeight: 300,
             borderRadius: BorderRadius.circular(20),
-            dropdownColor: TColor.textfield,
-            icon: Icon(Icons.keyboard_arrow_down, color: TColor.placeholder),
+            dropdownColor: Theme.of(context).colorScheme.surfaceVariant,
+            icon: Icon(
+              Icons.keyboard_arrow_down,
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             value: selectedGovern.value == "" ? null : selectedGovern.value,
+
             decoration: const InputDecoration(
               border: InputBorder.none,
               contentPadding: EdgeInsets.zero,
             ),
             hint: Text(
               "Select Governorate",
-              style: TextStyle(color: TColor.placeholder, fontSize: 14),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.outlineVariant,
+                fontSize: 14,
+              ),
             ),
             items: egyptGovernorates.map((String value) {
               return DropdownMenuItem<String>(
@@ -75,10 +81,14 @@ class DropdownGovernate extends StatelessWidget {
                 //     .centerEnd, // Aligns text to the left for LTR
                 child: Text(
                   value,
-                  style: TextStyle(color: TColor.primaryText, fontSize: 15),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: 15,
+                  ),
                 ),
               );
             }).toList(),
+
             onChanged: (newValue) {
               selectedGovern.value = newValue ?? "";
             },

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../controllers/request_controller.dart';
-import '../../widgets/custom_textfield.dart';
-import '../../common/Tcolor.dart';
+import 'package:solarfusion/controllers/request_controller.dart'; // Adjust path
+import 'package:solarfusion/widgets/custom_textfield.dart'; // Adjust path
 
 class RequestPanelScreen extends StatelessWidget {
   const RequestPanelScreen({super.key});
@@ -10,21 +9,20 @@ class RequestPanelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reqController = Get.find<RequestController>();
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: TColor.uiSecondary,
+      backgroundColor: colorScheme.surface,
       body: CustomScrollView(
         slivers: [
-          // ── Hero Header ───────────────────────────────────────────
           SliverToBoxAdapter(
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                // Green curved banner
                 Container(
                   height: 210,
                   decoration: BoxDecoration(
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     borderRadius: const BorderRadius.only(
                       bottomLeft: Radius.circular(36),
                       bottomRight: Radius.circular(36),
@@ -36,7 +34,6 @@ class RequestPanelScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Top row: back button + title
                           Row(
                             children: [
                               GestureDetector(
@@ -44,55 +41,60 @@ class RequestPanelScreen extends StatelessWidget {
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color:
-                                        TColor.white.withValues(alpha: 0.2),
+                                    color: colorScheme.onPrimary.withOpacity(
+                                      0.2,
+                                    ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: Icon(Icons.arrow_back_ios_new,
-                                      color: TColor.white, size: 18),
+                                  child: Icon(
+                                    Icons.arrow_back_ios_new,
+                                    color: colorScheme.onPrimary,
+                                    size: 18,
+                                  ),
                                 ),
                               ),
                               const Spacer(),
                               Text(
                                 'Solar Panel Order',
                                 style: TextStyle(
-                                  color: TColor.white,
+                                  color: colorScheme.onPrimary,
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 0.3,
                                 ),
                               ),
                               const Spacer(),
-                              const SizedBox(width: 40), // balance
+                              const SizedBox(width: 40),
                             ],
                           ),
                           const SizedBox(height: 20),
-                          // Icon + tagline
                           Row(
                             children: [
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color:
-                                      TColor.white.withValues(alpha: 0.15),
+                                  color: colorScheme.onPrimary.withOpacity(
+                                    0.15,
+                                  ),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: Icon(Icons.solar_power_rounded,
-                                    color: TColor.white, size: 32),
+                                child: Icon(
+                                  Icons.solar_power_rounded,
+                                  color: colorScheme.onPrimary,
+                                  size: 32,
+                                ),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                  
                                     const SizedBox(height: 4),
                                     Text(
                                       'Accurate data ensures the best\nsolar solution for your place.',
                                       style: TextStyle(
-                                        color: TColor.white
-                                            .withValues(alpha: 0.8),
+                                        color: colorScheme.onPrimary
+                                            .withOpacity(0.8),
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w700,
                                         height: 1.5,
@@ -109,34 +111,53 @@ class RequestPanelScreen extends StatelessWidget {
                   ),
                 ),
 
-                // Progress pill — overlaps banner bottom
+                // Progress pill
                 Positioned(
                   bottom: -18,
                   left: 24,
                   right: 24,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
-                      color: TColor.white,
+                      color: colorScheme.surface,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
+                          color: colorScheme.primary.withOpacity(0.8),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
                       ],
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _buildStep(1, 'Details', true),
-                        _buildStepDivider(),
-                        _buildStep(2, 'Location', false),
-                        _buildStepDivider(),
-                        _buildStep(3, 'Confirm', false),
-                      ],
+                    child: Obx(
+                      () => Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          _buildStep(
+                            context,
+                            1,
+                            'Details',
+                            reqController.currentStep.value >= 1,
+                          ),
+                          _buildStepDivider(context),
+                          _buildStep(
+                            context,
+                            2,
+                            'Location',
+                            reqController.currentStep.value >= 2,
+                          ),
+                          _buildStepDivider(context),
+                          _buildStep(
+                            context,
+                            3,
+                            'Confirm',
+                            reqController.currentStep.value >= 3,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -146,219 +167,223 @@ class RequestPanelScreen extends StatelessWidget {
 
           // ── Form content ─────────────────────────────────────────
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 42, 20, 32),
+            padding: const EdgeInsets.fromLTRB(20, 50, 20, 32),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                // ── Usage section ──────────────────────────────────
-                _buildSectionLabel('Usage Details', Icons.devices_other_outlined),
+                _buildSectionLabel(
+                  context,
+                  'Usage Details',
+                  Icons.devices_other_outlined,
+                ),
                 const SizedBox(height: 12),
 
-                _buildCard(children: [
-                  CustomTextfield(
-                    controller: reqController.numOfHighDevicesController,
-                    keyboardType: TextInputType.number,
-                    hintText: 'Number of High-Power Devices',
-                  ),
-                  const SizedBox(height: 12),
-                  CustomTextfield(
-                    controller: reqController.numOfHomeResidentController,
-                    keyboardType: TextInputType.number,
-                    hintText: 'Number of Home Residents',
-                  ),
-                ]),
+                _buildCard(
+                  context,
+                  children: [
+                    CustomTextfield(
+                      controller: reqController.numOfHighDevicesController,
+                      keyboardType: TextInputType.number,
+                      hintText: 'Number of High-Power Devices',
+                    ),
+                    const SizedBox(height: 12),
+                    CustomTextfield(
+                      controller: reqController.numOfHomeResidentController,
+                      keyboardType: TextInputType.number,
+                      hintText: 'Number of Home Residents',
+                    ),
+                  ],
+                ),
 
                 const SizedBox(height: 20),
-
-                // ── Dimensions section ────────────────────────────
-                _buildSectionLabel('Dimensions', Icons.square_foot_outlined),
+                _buildSectionLabel(
+                  context,
+                  'Dimensions',
+                  Icons.square_foot_outlined,
+                ),
                 const SizedBox(height: 12),
 
-                _buildCard(children: [
-                  CustomTextfield(
-                    controller: reqController.roofAreaController,
-                    keyboardType: TextInputType.number,
-                    hintText: 'Roof Area (m²)',
-                  ),
-                  const SizedBox(height: 12),
-                  CustomTextfield(
-                    controller: reqController.placeAreaController,
-                    keyboardType: TextInputType.number,
-                    hintText: 'Place Area (m²)',
-                  ),
-                ]),
+                _buildCard(
+                  context,
+                  children: [
+                    CustomTextfield(
+                      controller: reqController.roofAreaController,
+                      keyboardType: TextInputType.number,
+                      hintText: 'Roof Area (m²)',
+                    ),
+                    const SizedBox(height: 12),
+                    CustomTextfield(
+                      controller: reqController.placeAreaController,
+                      keyboardType: TextInputType.number,
+                      hintText: 'Place Area (m²)',
+                    ),
+                  ],
+                ),
 
                 const SizedBox(height: 20),
-
-                // ── Place section ─────────────────────────────────
-                _buildSectionLabel('Place Details', Icons.home_work_outlined),
+                _buildSectionLabel(
+                  context,
+                  'Place Details',
+                  Icons.home_work_outlined,
+                ),
                 const SizedBox(height: 12),
 
-                _buildCard(children: [
-                  // Place type dropdown
-                  Obx(
-                    () => DropdownButtonFormField<int>(
-                      value: reqController.selectedPlaceTypeCode.value,
-                      dropdownColor: TColor.white,
-                      icon: Icon(Icons.keyboard_arrow_down_rounded,
-                          color: TColor.primary),
-                      decoration: InputDecoration(
-                        labelText: 'Place Type',
-                        labelStyle: TextStyle(
-                          color: TColor.primary.withValues(alpha: 0.8),
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
+                _buildCard(
+                  context,
+                  children: [
+                    Obx(() {
+                      
+                      return DropdownButtonFormField<int>(
+                        value: reqController.placeTypes.isEmpty
+                            ? null
+                            : reqController.selectedPlace.value,
+                        dropdownColor: colorScheme.surface,
+                        icon: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: colorScheme.primary,
                         ),
-                        prefixIcon: Container(
-                          margin: const EdgeInsets.all(10),
-                          padding: const EdgeInsets.all(7),
-                          decoration: BoxDecoration(
-                            color: TColor.primary.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(9),
+                        decoration: InputDecoration(
+                          labelText: 'Place Type',
+                          labelStyle: TextStyle(
+                            color: colorScheme.primary.withValues(alpha: 0.8),
+                            fontSize: 13,
                           ),
-                          child: Icon(Icons.category_outlined,
-                              color: TColor.primary, size: 17),
-                        ),
-                        filled: true,
-                        fillColor: Colors.transparent,
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 14),
-                      ),
-                      items: reqController.placeTypeOptions.entries
-                          .map(
-                            (e) => DropdownMenuItem(
-                              value: e.key,
-                              child: Text(e.value,
-                                  style: TextStyle(color: TColor.textDark)),
+                          prefixIcon: Container(
+                            margin: const EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(7),
+                            decoration: BoxDecoration(
+                              color: colorScheme.primary.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(9),
                             ),
-                          )
-                          .toList(),
-                      onChanged: (val) {
-                        if (val != null) {
-                          reqController.selectedPlaceTypeCode.value = val;
-                        }
-                      },
+                            child: Icon(
+                              Icons.category_outlined,
+                              color: colorScheme.primary,
+                              size: 17,
+                            ),
+                          ),
+                          filled: true,
+                          fillColor: Colors.transparent,
+                          border: InputBorder.none,
+                        ),
+                        items: reqController.placeTypes
+                            .map(
+                              (place) => DropdownMenuItem<int>(
+                                value: place.id,
+                                child: Text(
+                                  place.name,
+                                  style: TextStyle(
+                                    color: colorScheme.onSurface,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (val) {
+                          if (val != null) {
+                            reqController.selectedPlace.value = val;
+                          }
+                        },
+                      );
+                    }),
+                    Divider(color: colorScheme.outlineVariant, height: 1),
+                    CustomTextfield(
+                      controller: reqController.addressController,
+                      hintText: 'Street Address',
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _buildSectionLabel(
+                  context,
+                  'Location',
+                  Icons.location_on_outlined,
+                ),
+                const SizedBox(height: 12),
+
+                Obx(
+                  () => GestureDetector(
+                    onTap: reqController.openMapPicker,
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: reqController.locationPicked.value
+                            ? colorScheme.primary.withOpacity(0.06)
+                            : colorScheme.surface,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: reqController.locationPicked.value
+                              ? colorScheme.primary.withOpacity(0.4)
+                              : colorScheme.outlineVariant,
+                          width: reqController.locationPicked.value ? 1.5 : 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: colorScheme.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(
+                              reqController.locationPicked.value
+                                  ? Icons.location_on_rounded
+                                  : Icons.add_location_alt_outlined,
+                              color: colorScheme.primary,
+                              size: 22,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: reqController.locationPicked.value
+                                ? Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Location Selected',
+                                        style: TextStyle(
+                                          color: colorScheme.primary,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      Text(
+                                        '${reqController.pickedLocation.value.latitude.toStringAsFixed(5)}, ${reqController.pickedLocation.value.longitude.toStringAsFixed(5)}',
+                                        style: TextStyle(
+                                          color: colorScheme.onSurface
+                                              .withOpacity(0.6),
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : Text(
+                                    'Tap to pick location on map',
+                                    style: TextStyle(
+                                      color: colorScheme.tertiary,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                          ),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: colorScheme.primary,
+                            size: 20,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-
-                  Divider(color: TColor.uiVariant, height: 1),
-
-                  CustomTextfield(
-                    controller: reqController.addressController,
-                    hintText: 'Street Address',
-                  ),
-                ]),
-
-                const SizedBox(height: 20),
-
-                // ── Location picker ───────────────────────────────
-                _buildSectionLabel('Location', Icons.location_on_outlined),
-                const SizedBox(height: 12),
-
-                Obx(() => GestureDetector(
-                      onTap: reqController.openMapPicker,
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: reqController.locationPicked.value
-                              ? TColor.primary.withValues(alpha: 0.06)
-                              : TColor.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: reqController.locationPicked.value
-                                ? TColor.primary.withValues(alpha: 0.4)
-                                : TColor.uiVariant,
-                            width: reqController.locationPicked.value ? 1.5 : 1,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.04),
-                              blurRadius: 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: TColor.primary.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(
-                                reqController.locationPicked.value
-                                    ? Icons.location_on_rounded
-                                    : Icons.add_location_alt_outlined,
-                                color: TColor.primary,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: reqController.locationPicked.value
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Location Selected',
-                                          style: TextStyle(
-                                            color: TColor.primary,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 14,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          '${reqController.pickedLocation.value.latitude.toStringAsFixed(5)}, '
-                                          '${reqController.pickedLocation.value.longitude.toStringAsFixed(5)}',
-                                          style: TextStyle(
-                                            color: TColor.secondaryText,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  : Text(
-                                      'Tap to pick location on map',
-                                      style: TextStyle(
-                                        color: TColor.placeholder,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                            ),
-                            Icon(
-                              reqController.locationPicked.value
-                                  ? Icons.edit_location_alt_outlined
-                                  : Icons.chevron_right_rounded,
-                              color: TColor.primary,
-                              size: 20,
-                            ),
-                          ],
-                        ),
-                      ),
-                    )),
+                ),
 
                 const SizedBox(height: 32),
 
-                // ── Submit button ─────────────────────────────────
+                // Submit button
                 Obx(
                   () => SizedBox(
                     width: double.infinity,
                     height: 54,
                     child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: TColor.primary,
-                        disabledBackgroundColor:
-                            TColor.primary.withValues(alpha: 0.6),
-                        elevation: 0,
-                        shadowColor: Colors.transparent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
                       onPressed: reqController.isLoading.value
                           ? null
                           : reqController.submitDetails,
@@ -367,31 +392,14 @@ class RequestPanelScreen extends StatelessWidget {
                               height: 22,
                               width: 22,
                               child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: TColor.white,
+                                strokeWidth: 2,
+                                color: colorScheme.onPrimary,
                               ),
                             )
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.send_rounded,
-                                    color: TColor.white, size: 18),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Submit Request',
-                                  style: TextStyle(
-                                    color: TColor.white,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                              ],
-                            ),
+                          : const Text('Submit Request'),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
               ]),
             ),
           ),
@@ -400,68 +408,72 @@ class RequestPanelScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionLabel(String title, IconData icon) {
+  Widget _buildSectionLabel(BuildContext context, String title, IconData icon) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         Container(
           width: 3,
           height: 16,
           decoration: BoxDecoration(
-            color: TColor.primary,
+            color: colorScheme.primary,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
         const SizedBox(width: 8),
-        Icon(icon, size: 16, color: TColor.primary),
+        Icon(icon, size: 16, color: colorScheme.primary),
         const SizedBox(width: 6),
         Text(
           title,
           style: TextStyle(
-            color: TColor.textDark,
+            color: colorScheme.onSurface,
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            letterSpacing: 0.2,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildCard({required List<Widget> children}) {
+  Widget _buildCard(BuildContext context, {required List<Widget> children}) {
     return Container(
       decoration: BoxDecoration(
-        color: TColor.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
+            color: Theme.of(context).colorScheme.shadow.withOpacity(0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
         ],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      child: Column(
-        children: children,
-      ),
+      padding: const EdgeInsets.all(4),
+      child: Column(children: children),
     );
   }
 
-  Widget _buildStep(int number, String label, bool isActive) {
+  Widget _buildStep(
+    BuildContext context,
+    int number,
+    String label,
+    bool isActive,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         Container(
           width: 24,
           height: 24,
           decoration: BoxDecoration(
-            color: isActive ? TColor.primary : TColor.uiVariant,
+            color: isActive ? colorScheme.primary : colorScheme.outlineVariant,
             shape: BoxShape.circle,
           ),
           child: Center(
             child: Text(
               '$number',
               style: TextStyle(
-                color: isActive ? TColor.white : TColor.placeholder,
+                color: isActive ? colorScheme.onPrimary : colorScheme.tertiary,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
@@ -472,7 +484,7 @@ class RequestPanelScreen extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            color: isActive ? TColor.primary : TColor.placeholder,
+            color: isActive ? colorScheme.primary : colorScheme.tertiary,
             fontSize: 12,
             fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
           ),
@@ -481,12 +493,12 @@ class RequestPanelScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStepDivider() {
+  Widget _buildStepDivider(BuildContext context) {
     return Expanded(
       child: Container(
         height: 1,
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        color: TColor.uiVariant,
+        color: Theme.of(context).colorScheme.outlineVariant,
       ),
     );
   }

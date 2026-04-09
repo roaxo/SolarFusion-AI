@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../common/Tcolor.dart';
 import '../controllers/on_board_controller.dart';
-import '../widgets/round_button.dart';
 
-// ignore: must_be_immutable
 class OnBoardScreen extends StatefulWidget {
-  OnBoardScreen({super.key});
+  const OnBoardScreen({super.key}); // Added const and super.key
 
   @override
   State<OnBoardScreen> createState() => _OnBoardScreenState();
@@ -15,7 +12,7 @@ class OnBoardScreen extends StatefulWidget {
 class _OnBoardScreenState extends State<OnBoardScreen> {
   final controller = Get.put(OnBoardController());
 
-  List pageArr = [
+  final List<Map<String, String>> pageArr = [
     {
       "title": "Monitor Your Power Usage",
       "subtitle":
@@ -38,10 +35,11 @@ class _OnBoardScreenState extends State<OnBoardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var media = MediaQuery.of(context).size;
+    var media = MediaQuery.sizeOf(context);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xffffffff),
+      backgroundColor: colorScheme.surface,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
         child: Column(
@@ -52,44 +50,44 @@ class _OnBoardScreenState extends State<OnBoardScreen> {
                 controller: controller.controller,
                 itemCount: pageArr.length,
                 onPageChanged: controller.onPageChanged,
-                itemBuilder: ((context, index) {
-                  var pObj = pageArr[index] as Map? ?? {};
+                itemBuilder: (context, index) {
+                  var pObj = pageArr[index];
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
                         width: media.width,
-                        height: media.width,
+                        height: media.width * 0.7, // Slightly adjusted height
                         alignment: Alignment.center,
                         child: Image.asset(
-                          pObj["image"].toString(),
+                          pObj["image"]!,
                           width: media.width * 0.65,
                           fit: BoxFit.contain,
                         ),
                       ),
-                      SizedBox(height: 35),
+                      const SizedBox(height: 35),
                       Text(
-                        pObj["title"].toString(),
+                        pObj["title"]!,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: TColor.primaryText,
+                          color: colorScheme.onSurface,
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(height: media.width * 0.05),
+                      const SizedBox(height: 15),
                       Text(
-                        pObj["subtitle"].toString(),
+                        pObj["subtitle"]!,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: TColor.secondaryText,
+                          color: colorScheme.tertiary,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   );
-                }),
+                },
               ),
             ),
 
@@ -101,25 +99,32 @@ class _OnBoardScreenState extends State<OnBoardScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: pageArr.asMap().entries.map((entry) {
                       int index = entry.key;
-                      return Container(
+                      bool isSelected = index == controller.selectPage.value;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
-                        height: 6,
-                        width: 6,
+                        height: 8,
+                        width: isSelected ? 20 : 8, // Expanded indicator for active page
                         decoration: BoxDecoration(
-                          color: index == controller.selectPage.value
-                              ? TColor.primary
-                              : TColor.placeholder,
+                          color: isSelected
+                              ? colorScheme.primary
+                              : colorScheme.tertiary.withOpacity(0.4),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
                     }).toList(),
                   ),
                 ),
-
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.all(25),
-                  child: RoundButton(title: "Next", onTap: controller.nextPage),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: controller.nextPage,
+                      child: const Text("Next"),
+                    ),
+                  ),
                 ),
               ],
             ),

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:solarfusion/common/Tcolor.dart';
 
 class TabPill extends StatelessWidget {
   final String label;
@@ -9,6 +7,7 @@ class TabPill extends StatelessWidget {
   final VoidCallback onTap;
 
   const TabPill({
+    super.key, // Added super.key
     required this.label,
     required this.icon,
     required this.isActive,
@@ -17,6 +16,8 @@ class TabPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
@@ -24,7 +25,8 @@ class TabPill extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
-            color: isActive ? TColor.primary : Colors.transparent,
+            // Use primary for active, transparent for inactive
+            color: isActive ? colorScheme.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -33,13 +35,14 @@ class TabPill extends StatelessWidget {
               Icon(
                 icon,
                 size: 15,
-                color: isActive ? TColor.white : TColor.placeholder,
+                // onPrimary for active state ensures contrast
+                color: isActive ? colorScheme.onPrimary : colorScheme.tertiary,
               ),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
-                  color: isActive ? TColor.white : TColor.placeholder,
+                  color: isActive ? colorScheme.onPrimary : colorScheme.tertiary,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),

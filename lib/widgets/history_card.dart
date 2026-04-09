@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:solarfusion/common/Tcolor.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/widgets/info_tile.dart';
 
 class HistoryCard extends StatelessWidget {
   final RequestModel request;
-  const HistoryCard({required this.request});
+  const HistoryCard({super.key, required this.request}); // Added super.key
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = _statusColor(request.requestStatus);
+    final colorScheme = Theme.of(context).colorScheme;
+    final statusColor = _statusColor(context, request.requestStatus);
 
     return Container(
-      margin: const EdgeInsets.only( bottom: 14),
+      margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: TColor.white,
+        color: colorScheme.surface, // Background follows theme
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: colorScheme.shadow.withOpacity(0.45),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -31,7 +31,7 @@ class HistoryCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: TColor.primary.withValues(alpha: 0.05),
+              color: colorScheme.primary.withOpacity(0.05),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
@@ -42,14 +42,14 @@ class HistoryCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: TColor.primary.withValues(alpha: 0.12),
+                    color: colorScheme.primary.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     request.placeType == 'Factory'
                         ? Icons.factory_outlined
                         : Icons.home_outlined,
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     size: 18,
                   ),
                 ),
@@ -60,7 +60,7 @@ class HistoryCard extends StatelessWidget {
                     Text(
                       request.placeType,
                       style: TextStyle(
-                        color: TColor.textDark,
+                        color: colorScheme.onSurface,
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
@@ -68,7 +68,7 @@ class HistoryCard extends StatelessWidget {
                     Text(
                       'Request #${request.id}',
                       style: TextStyle(
-                        color: TColor.secondaryText,
+                        color: colorScheme.onSurface.withOpacity(0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -77,12 +77,9 @@ class HistoryCard extends StatelessWidget {
                 const Spacer(),
                 // Status badge
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.12),
+                    color: statusColor.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -152,14 +149,14 @@ class HistoryCard extends StatelessWidget {
                     Icon(
                       Icons.location_on_outlined,
                       size: 14,
-                      color: TColor.primary,
+                      color: colorScheme.primary,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         request.address,
                         style: TextStyle(
-                          color: TColor.secondaryText,
+                          color: colorScheme.onSurface.withOpacity(0.6),
                           fontSize: 13,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -174,13 +171,13 @@ class HistoryCard extends StatelessWidget {
                       Icon(
                         Icons.check_circle_outline,
                         size: 14,
-                        color: Colors.green[600],
+                        color: Colors.green[400], // Slightly lighter for dark mode visibility
                       ),
                       const SizedBox(width: 6),
                       Text(
                         'Approved on ${DateFormat('MMM d, yyyy').format(request.approvedDate!)}',
                         style: TextStyle(
-                          color: Colors.green[600],
+                          color: Colors.green[400],
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -196,16 +193,17 @@ class HistoryCard extends StatelessWidget {
     );
   }
 
-  Color _statusColor(String status) {
+  Color _statusColor(BuildContext context, String status) {
+    final colorScheme = Theme.of(context).colorScheme;
     switch (status.toLowerCase()) {
       case 'approved':
         return Colors.green;
       case 'rejected':
-        return Colors.red;
+        return colorScheme.error; // Uses the theme's error color
       case 'pending':
         return Colors.orange;
       default:
-        return Colors.blueGrey;
+        return colorScheme.tertiary; // Falls back to the placeholder grey
     }
   }
 }

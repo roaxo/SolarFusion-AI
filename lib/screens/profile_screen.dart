@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import '../common/Tcolor.dart';
+import 'package:solarfusion/controllers/theme_controller.dart';
 import '../controllers/auth_controller.dart';
 
 class ProfileScreen extends GetView<AuthController> {
@@ -10,7 +10,11 @@ class ProfileScreen extends GetView<AuthController> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeController = Get.find<ThemeController>();
+
     return Scaffold(
+      backgroundColor: colorScheme.surface,
       body: Obx(() {
         final user = controller.currentUser.value;
         const String baseUrl = "https://renewenergy.runasp.net";
@@ -21,16 +25,14 @@ class ProfileScreen extends GetView<AuthController> {
 
         return CustomScrollView(
           slivers: [
-            // ── Hero Header ──────────────────────────────────────────
             SliverToBoxAdapter(
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  // Green curved banner
                   Container(
-                    height: 180,
+                    height: 160,
                     decoration: BoxDecoration(
-                      color: TColor.primary,
+                      color: colorScheme.primary,
                       borderRadius: const BorderRadius.only(
                         bottomLeft: Radius.circular(36),
                         bottomRight: Radius.circular(36),
@@ -41,28 +43,45 @@ class ProfileScreen extends GetView<AuthController> {
                       child: SafeArea(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 8),
+                            horizontal: 20,
+                            vertical: 8,
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                'My Profile',
-                                style: TextStyle(
-                                  color: TColor.white,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.3,
+                              Expanded(
+                                child: Text(
+                                  'My Profile',
+                                  style: TextStyle(
+                                    color: colorScheme.onPrimary,
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0.3,
+                                  ),
                                 ),
                               ),
+                              Obx(
+                                () => IconButton(
+                                  icon: Icon(
+                                    themeController.isDarkMode.value
+                                        ? Icons.light_mode
+                                        : Icons.dark_mode,
+                                  ),
+                                  onPressed: themeController.toggleTheme,
+                                ),
+                              ),
+                              const SizedBox(width: 16,),
                               Container(
                                 decoration: BoxDecoration(
-                                  color: TColor.white.withValues(alpha: 0.2),
+                                  color: colorScheme.onPrimary.withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: IconButton(
-                                  icon: Icon(Icons.logout_outlined,
-                                      color: TColor.white),
-                                  onPressed: () => controller.signOut()
+                                  icon: Icon(
+                                    Icons.logout_outlined,
+                                    color: colorScheme.onPrimary,
+                                  ),
+                                  onPressed: () => controller.signOut(),
                                 ),
                               ),
                             ],
@@ -72,7 +91,7 @@ class ProfileScreen extends GetView<AuthController> {
                     ),
                   ),
 
-                  // Avatar — sits over the banner bottom edge
+                  // Avatar
                   Positioned(
                     bottom: -55,
                     left: 0,
@@ -87,36 +106,42 @@ class ProfileScreen extends GetView<AuthController> {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                      color: TColor.white, width: 4),
+                                    color: colorScheme.surface,
+                                    width: 4,
+                                  ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: TColor.primary
-                                          .withValues(alpha: 0.25),
-                                      blurRadius: 20,
-                                      offset: const Offset(0, 8),
+                                      color: colorScheme.primary.withOpacity(
+                                        0.8,
+                                      ),
+                                      blurRadius: 12,
+                                      offset: const Offset(0, 4),
                                     ),
                                   ],
                                 ),
                                 child: CircleAvatar(
                                   radius: 52,
-                                  backgroundColor: TColor.uiVariant,
+                                  backgroundColor: colorScheme.outlineVariant,
                                   backgroundImage:
                                       controller.profileImage.value != null
-                                          ? FileImage(File(
-                                              controller
-                                                  .profileImage.value!.path,
-                                            ))
-                                          : (user.profileImage != null
-                                              ? NetworkImage(
-                                                  "$baseUrl${user.profileImage}",
-                                                )
-                                              : null),
-                                  child: controller.profileImage.value ==
-                                              null &&
+                                      ? FileImage(
+                                          File(
+                                            controller.profileImage.value!.path,
+                                          ),
+                                        )
+                                      : (user.profileImage != null
+                                            ? NetworkImage(
+                                                "$baseUrl${user.profileImage}",
+                                              )
+                                            : null),
+                                  child:
+                                      controller.profileImage.value == null &&
                                           user.profileImage == null
-                                      ? Icon(Icons.person,
+                                      ? Icon(
+                                          Icons.person,
                                           size: 52,
-                                          color: TColor.placeholder)
+                                          color: colorScheme.tertiary,
+                                        )
                                       : null,
                                 ),
                               ),
@@ -126,13 +151,18 @@ class ProfileScreen extends GetView<AuthController> {
                                 child: Container(
                                   padding: const EdgeInsets.all(6),
                                   decoration: BoxDecoration(
-                                    color: TColor.primary,
+                                    color: colorScheme.primary,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                        color: TColor.white, width: 2),
+                                      color: colorScheme.surface,
+                                      width: 2,
+                                    ),
                                   ),
-                                  child: Icon(Icons.camera_alt,
-                                      size: 14, color: TColor.white),
+                                  child: Icon(
+                                    Icons.camera_alt,
+                                    size: 14,
+                                    color: colorScheme.onPrimary,
+                                  ),
                                 ),
                               ),
                             ],
@@ -153,33 +183,36 @@ class ProfileScreen extends GetView<AuthController> {
                     Text(
                       user.userName,
                       style: TextStyle(
-                        color: TColor.textDark,
+                        color: colorScheme.onSurface,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 0.2,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 5),
+                        horizontal: 14,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
-                        color: TColor.primary.withValues(alpha: 0.12),
+                        color: colorScheme.primary.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.verified_outlined,
-                              size: 13, color: TColor.primary),
+                          Icon(
+                            Icons.verified_outlined,
+                            size: 13,
+                            color: colorScheme.primary,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             user.role.toUpperCase(),
                             style: TextStyle(
-                              color: TColor.primary,
+                              color: colorScheme.primary,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 0.8,
                             ),
                           ),
                         ],
@@ -190,18 +223,19 @@ class ProfileScreen extends GetView<AuthController> {
               ),
             ),
 
-            // ── Section label ─────────────────────────────────────────
             SliverToBoxAdapter(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 25,
+                  vertical: 8,
+                ),
                 child: Row(
                   children: [
                     Container(
                       width: 3,
                       height: 16,
                       decoration: BoxDecoration(
-                        color: TColor.primary,
+                        color: colorScheme.primary,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -209,17 +243,14 @@ class ProfileScreen extends GetView<AuthController> {
                     Text(
                       'Personal Information',
                       style: TextStyle(
-                        color: TColor.textDark,
+                        color: colorScheme.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 0.2,
                       ),
                     ),
-
                   ],
                 ),
               ),
-              
             ),
 
             SliverPadding(
@@ -227,12 +258,14 @@ class ProfileScreen extends GetView<AuthController> {
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
                   _buildField(
+                    context: context,
                     label: 'Username',
                     currentValue: user.userName,
                     controller: controller.userNameController,
                     icon: Icons.person_outline_rounded,
                   ),
                   _buildField(
+                    context: context,
                     label: 'Email',
                     currentValue: user.email,
                     controller: controller.emailController,
@@ -240,6 +273,7 @@ class ProfileScreen extends GetView<AuthController> {
                     keyboardType: TextInputType.emailAddress,
                   ),
                   _buildField(
+                    context: context,
                     label: 'Phone',
                     currentValue: user.phoneNumber ?? 'Not set',
                     controller: controller.mobController,
@@ -247,29 +281,20 @@ class ProfileScreen extends GetView<AuthController> {
                     keyboardType: TextInputType.phone,
                   ),
                   _buildField(
+                    context: context,
                     label: 'Address',
                     currentValue: user.address ?? 'Not set',
                     controller: controller.addressController,
                     icon: Icons.location_on_outlined,
                   ),
+
                   const SizedBox(height: 28),
 
-                  // ── Save button ──────────────────────────────────────
                   Obx(
                     () => SizedBox(
                       width: double.infinity,
                       height: 54,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: TColor.primary,
-                          disabledBackgroundColor:
-                              TColor.primary.withValues(alpha: 0.6),
-                          elevation: 0,
-                          shadowColor: Colors.transparent,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
                         onPressed: controller.isLoading.value
                             ? null
                             : () => controller.updateProfile(),
@@ -278,27 +303,11 @@ class ProfileScreen extends GetView<AuthController> {
                                 height: 22,
                                 width: 22,
                                 child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: TColor.white,
+                                  strokeWidth: 2,
+                                  color: colorScheme.onPrimary,
                                 ),
                               )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.check_circle_outline,
-                                      color: TColor.white, size: 18),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Save Changes',
-                                    style: TextStyle(
-                                      color: TColor.white,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            : const Text('Save Changes'),
                       ),
                     ),
                   ),
@@ -313,32 +322,34 @@ class ProfileScreen extends GetView<AuthController> {
   }
 
   Widget _buildField({
+    required BuildContext context,
     required String label,
     required String currentValue,
     required TextEditingController controller,
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
   }) {
+    final colorScheme = Theme.of(context).colorScheme;
     return StatefulBuilder(
       builder: (context, setState) {
-        final isChanged = controller.text.isNotEmpty &&
-            controller.text != currentValue;
+        final isChanged =
+            controller.text.isNotEmpty && controller.text != currentValue;
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           margin: const EdgeInsets.only(bottom: 12),
           decoration: BoxDecoration(
-            color: TColor.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isChanged
-                  ? Colors.green.withValues(alpha: 0.5)
-                  : TColor.uiVariant,
+                  ? Colors.green.withOpacity(0.5)
+                  : colorScheme.primary,
               width: isChanged ? 1.5 : 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
+                color: colorScheme.shadow.withOpacity(0.04),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -348,48 +359,41 @@ class ProfileScreen extends GetView<AuthController> {
             controller: controller,
             keyboardType: keyboardType,
             onChanged: (_) => setState(() {}),
-            style: TextStyle(
-              color: TColor.textDark,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
+            style: TextStyle(color: colorScheme.onSurface, fontSize: 15),
             decoration: InputDecoration(
               labelText: label,
               labelStyle: TextStyle(
-                color: TColor.primary.withValues(alpha: 0.8),
+                color: colorScheme.primary.withOpacity(0.8),
                 fontSize: 13,
-                fontWeight: FontWeight.w500,
               ),
               prefixIcon: Container(
                 margin: const EdgeInsets.all(12),
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: TColor.primary.withValues(alpha: 0.1),
+                  color: colorScheme.primary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, color: TColor.primary, size: 18),
+                child: Icon(icon, color: colorScheme.primary, size: 18),
               ),
               suffixIcon: isChanged
                   ? Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: Chip(
-                        label: const Text('Changed',
-                            style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold)),
-                        labelStyle:
-                            TextStyle(color: Colors.green[700]),
-                        backgroundColor:
-                            Colors.green.withValues(alpha: 0.12),
+                        label: const Text(
+                          'Changed',
+                          style: TextStyle(fontSize: 11),
+                        ),
+                        labelStyle: const TextStyle(color: Colors.green),
+                        backgroundColor: Colors.green.withOpacity(0.1),
                         side: BorderSide.none,
-                        padding: EdgeInsets.zero,
-                        visualDensity: VisualDensity.compact,
                       ),
                     )
                   : null,
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 4, vertical: 16),
+                horizontal: 4,
+                vertical: 16,
+              ),
             ),
           ),
         );
@@ -397,46 +401,15 @@ class ProfileScreen extends GetView<AuthController> {
     );
   }
 
-  Widget _buildOption({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: TColor.primary.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 28, color: TColor.primary),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: TextStyle(
-              color: TColor.primaryText,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   void _showImagePicker(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         decoration: BoxDecoration(
-          color: TColor.white,
-          borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(28)),
+          color: colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: SafeArea(
           child: Padding(
@@ -449,51 +422,84 @@ class ProfileScreen extends GetView<AuthController> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 20),
                   decoration: BoxDecoration(
-                    color: TColor.uiVariant,
+                    color: colorScheme.outlineVariant,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
                 Text(
                   'Profile Photo',
                   style: TextStyle(
+                    color: colorScheme.onSurface,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
-                    color: TColor.textDark,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Choose how to update your photo',
-                  style: TextStyle(
-                      fontSize: 13, color: TColor.placeholder),
+                  style: TextStyle(fontSize: 13, color: colorScheme.tertiary),
                 ),
                 const SizedBox(height: 28),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     _buildOption(
-                      icon: Icons.camera_alt_rounded,
-                      label: 'Camera',
-                      onTap: () {
+                      context,
+                      Icons.camera_alt_rounded,
+                      'Camera',
+                      () {
                         Get.back();
                         controller.pickImage(ImageSource.camera);
                       },
                     ),
                     _buildOption(
-                      icon: Icons.photo_library_rounded,
-                      label: 'Gallery',
-                      onTap: () {
+                      context,
+                      Icons.photo_library_rounded,
+                      'Gallery',
+                      () {
                         Get.back();
                         controller.pickImage(ImageSource.gallery);
                       },
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildOption(
+    BuildContext context,
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: colorScheme.primary.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 28, color: colorScheme.primary),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: TextStyle(
+              color: colorScheme.onSurface,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+            ),
+          ),
+        ],
       ),
     );
   }

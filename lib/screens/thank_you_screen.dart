@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:solarfusion/common/Tcolor.dart';
-import 'package:solarfusion/widgets/round_button.dart';
 
 
 class ThankYouScreen extends StatelessWidget {
@@ -11,16 +8,17 @@ class ThankYouScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var media = MediaQuery.sizeOf(context);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
-      padding: const EdgeInsets.only(top: 20, left: 15, right: 15, ),
+      padding: const EdgeInsets.fromLTRB(15, 20, 15, 0),
       width: media.width,
       decoration: BoxDecoration(
-        color: TColor.white,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
-          ),
+        color: colorScheme.surface, // Dynamic surface color
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -35,16 +33,16 @@ class ThankYouScreen extends StatelessWidget {
           Text(
             "Thank You!",
             style: TextStyle(
-              color: TColor.primaryText,
+              color: colorScheme.primary, // Using primary for emphasis
               fontSize: 25,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            "For You Request",
+            "For Your Request", 
             style: TextStyle(
-              color: TColor.primaryText,
+              color: colorScheme.onSurface,
               fontSize: 17,
               fontWeight: FontWeight.w700,
             ),
@@ -53,10 +51,18 @@ class ThankYouScreen extends StatelessWidget {
           Text(
             "Your request has been sent to our engineers, an Email has been sent to you with all the details",
             textAlign: TextAlign.center,
-            style: TextStyle(color: TColor.primaryText, fontSize: 14),
+            style: TextStyle(
+              color: colorScheme.onSurface.withOpacity(0.8), 
+              fontSize: 14,
+            ),
           ),
           const SizedBox(height: 35),
-          RoundButton(title: "Continue", onTap: () {Get.back();}),
+          ElevatedButton(
+            child: Text("Continue", style: TextStyle(fontWeight: FontWeight.w600),),
+            onPressed: () {
+              Get.back();
+            },
+          ),
           const SizedBox(height: 20),
         ],
       ),

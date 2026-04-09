@@ -1,26 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:solarfusion/common/Tcolor.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/widgets/info_tile.dart';
 import '../controllers/request_controller.dart';
 
 class PendingCard extends StatelessWidget {
   final RequestModel request;
-  PendingCard({required this.request});
+  PendingCard({super.key, required this.request}); // Added super.key
 
   final reqController = Get.find<RequestController>();
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: TColor.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: colorScheme.shadow.withOpacity(0.45),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -28,11 +29,11 @@ class PendingCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // ── Card header ──────────────────────────────────────────
+          // ── Card header ─────────────────────────────────────────
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: TColor.primary.withValues(alpha: 0.05),
+              color: colorScheme.primary.withOpacity(0.06),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(20),
                 topRight: Radius.circular(20),
@@ -40,18 +41,17 @@ class PendingCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Place type icon + info
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: TColor.primary.withValues(alpha: 0.12),
+                    color: colorScheme.primary.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     request.placeType == 'Factory'
                         ? Icons.factory_outlined
                         : Icons.home_outlined,
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     size: 18,
                   ),
                 ),
@@ -62,7 +62,7 @@ class PendingCard extends StatelessWidget {
                     Text(
                       request.placeType,
                       style: TextStyle(
-                        color: TColor.textDark,
+                        color: colorScheme.onSurface,
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
@@ -70,7 +70,7 @@ class PendingCard extends StatelessWidget {
                     Text(
                       'Request #${request.id}',
                       style: TextStyle(
-                        color: TColor.secondaryText,
+                        color: colorScheme.onSurface.withOpacity(0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -79,12 +79,9 @@ class PendingCard extends StatelessWidget {
                 const Spacer(),
                 // Pending badge
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withValues(alpha: 0.12),
+                    color: Colors.orange.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -121,174 +118,60 @@ class PendingCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    InfoTile(
-                      icon: Icons.devices_other_outlined,
-                      label: 'High Devices',
-                      value: '${request.numberOfHighDevices}',
-                    ),
-                    InfoTile(
-                      icon: Icons.people_outline_rounded,
-                      label: 'Residents',
-                      value: '${request.numberOfHomeResidents}',
-                    ),
+                    InfoTile(icon: Icons.devices_other_outlined, label: 'High Devices', value: '${request.numberOfHighDevices}'),
+                    InfoTile(icon: Icons.people_outline_rounded, label: 'Residents', value: '${request.numberOfHomeResidents}'),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    InfoTile(
-                      icon: Icons.roofing_outlined,
-                      label: 'Roof Area',
-                      value: '${request.roofArea} m²',
-                    ),
-                    InfoTile(
-                      icon: Icons.square_foot_outlined,
-                      label: 'Place Area',
-                      value: '${request.placeArea} m²',
-                    ),
+                    InfoTile(icon: Icons.roofing_outlined, label: 'Roof Area', value: '${request.roofArea} m²'),
+                    InfoTile(icon: Icons.square_foot_outlined, label: 'Place Area', value: '${request.placeArea} m²'),
                   ],
                 ),
                 const SizedBox(height: 10),
-                // Address row
                 Row(
                   children: [
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 14,
-                      color: TColor.primary,
-                    ),
+                    Icon(Icons.location_on_outlined, size: 14, color: colorScheme.primary),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         request.address,
-                        style: TextStyle(
-                          color: TColor.secondaryText,
-                          fontSize: 13,
-                        ),
+                        style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6), fontSize: 13),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 16),
-                Divider(color: TColor.uiVariant, height: 1),
+                Divider(color: colorScheme.outlineVariant, height: 1),
                 const SizedBox(height: 14),
 
                 // ── Action buttons ───────────────────────────────
-                Row(
+                Obx(() => Row(
                   children: [
                     // Reject button
                     Expanded(
-                      child: GestureDetector(
-                        onTap: reqController.isLoading.value
-                            ? null
-                            : _showReasonPopup,
-                        child:
-                           Container(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            decoration: BoxDecoration(
-                              color: Colors.red.withValues(alpha: 0.07),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: Colors.red.withValues(alpha: 0.25),
-                              ),
-                            ),
-                            child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.close_rounded,
-                                        color: Colors.red[600],
-                                        size: 16,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        'Reject',
-                                        style: TextStyle(
-                                          color: Colors.red[600],
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                          ),
-                      
+                      child: _cardButton(
+                        label: 'Reject',
+                        icon: Icons.close_rounded,
+                        color: colorScheme.error,
+                        onTap: reqController.isLoading.value ? null : () => _showReasonPopup(context),
                       ),
                     ),
                     const SizedBox(width: 10),
                     // Approve button
                     Expanded(
-                      child: GestureDetector(
-                        onTap: reqController.isLoading.value
-                            ? null
-                            : () {
-                                reqController.sendAccept(request.id);
-                              },
-                        child: 
-                           Container(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            decoration: BoxDecoration(
-                              color: const Color.fromARGB(
-                                255,
-                                40,
-                                72,
-                                41,
-                              ).withValues(alpha: 0.08),
-                              border: Border.all(
-                                color: const Color.fromARGB(255, 32, 57, 32),
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: reqController.isLoading.value
-                                ? SizedBox(
-                                    width: 10,
-                                    height: 10,
-                                    child: CircularProgressIndicator(
-                                      color: const Color.fromARGB(
-                                        255,
-                                        35,
-                                        61,
-                                        36,
-                                      ),
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.check_rounded,
-                                        color: const Color.fromARGB(
-                                          255,
-                                          35,
-                                          61,
-                                          36,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        'Approve',
-                                        style: TextStyle(
-                                          color: const Color.fromARGB(
-                                            255,
-                                            35,
-                                            61,
-                                            36,
-                                          ),
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                        
-                        ),
+                      child: _cardButton(
+                        label: 'Approve',
+                        icon: Icons.check_rounded,
+                        color: Colors.green[600]!, // Green fits "Approve" best
+                        isLoading: reqController.isLoading.value,
+                        onTap: reqController.isLoading.value ? null : () => reqController.sendAccept(request.id),
                       ),
                     ),
                   ],
-                ),
+                )),
               ],
             ),
           ),
@@ -297,37 +180,166 @@ class PendingCard extends StatelessWidget {
     );
   }
 
-  void _showReasonPopup() {
-    Get.defaultDialog(
-      title: "Action Required",
-      middleText: "Please enter the reason below:",
-      backgroundColor: Colors.white,
-      content: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: TextField(
-          controller: reqController.reasonController,
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
-            hintText: "Enter text here...",
-          ),
+  Widget _cardButton({
+    required String label,
+    required IconData icon,
+    required Color color,
+    required VoidCallback? onTap,
+    bool isLoading = false,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          
+          color: color.withOpacity(0.08),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withOpacity(0.4)),
         ),
+        child: isLoading
+            ? Center(child: SizedBox(height: 16, width: 16, child: CircularProgressIndicator(strokeWidth: 2, color: color)))
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, color: color, size: 16),
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                ],
+              ),
       ),
-      textConfirm: "SUBMIT",
-      textCancel: "CANCEL",
-      confirmTextColor: Colors.white,
-      onConfirm: () {
-        final reason = reqController.reasonController.text.trim();
-        if (reason.isEmpty) {
-          Get.snackbar(
-            "Required",
-            "Please provide a reason for rejection",
-            snackPosition: SnackPosition.BOTTOM,
-          );
-          return;
-        }
-        reqController.sendreject(request.id, reason);
-        Get.back();
-      },
     );
   }
+
+void _showReasonPopup(BuildContext context) {
+  final colorScheme = Theme.of(context).colorScheme;
+
+  Get.bottomSheet(
+    isScrollControlled: true,
+    Container(
+      padding: EdgeInsets.fromLTRB(24, 20, 24, MediaQuery.of(context).viewInsets.bottom + 24),
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Drag Handle
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: colorScheme.outlineVariant,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 25),
+          
+          // Header Icon
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: colorScheme.error.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.assignment_late_rounded, color: colorScheme.error, size: 30),
+          ),
+          const SizedBox(height: 15),
+          
+          Text(
+            "Reject Request",
+            style: TextStyle(
+              color: colorScheme.onSurface,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "Please provide a reason for rejecting this solar request. This will be sent to the user.",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: colorScheme.onSurface.withOpacity(0.6),
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 25),
+          
+          // Styled TextField
+          TextField(
+            controller: reqController.reasonController,
+            maxLines: 3,
+            style: TextStyle(color: colorScheme.onSurface),
+            decoration: InputDecoration(
+              hintText: "Reason for rejection (e.g., Insufficient roof area...)",
+              hintStyle: TextStyle(color: colorScheme.tertiary.withOpacity(0.5)),
+              filled: true,
+              fillColor: colorScheme.primary.withOpacity(0.03),
+              contentPadding: const EdgeInsets.all(16),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(color: colorScheme.outlineVariant),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide(color: colorScheme.error, width: 1.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 25),
+          
+          // Action Buttons
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () => Get.back(),
+                  child: Text(
+                    "Cancel",
+                    style: TextStyle(color: colorScheme.tertiary, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: colorScheme.error,
+                    foregroundColor: colorScheme.onError,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  onPressed: () {
+                    final reason = reqController.reasonController.text.trim();
+                    if (reason.isEmpty) {
+                      Get.snackbar(
+                        "Required", 
+                        "Please provide a reason",
+                        backgroundColor: colorScheme.error,
+                        colorText: colorScheme.onError,
+                      );
+                      return;
+                    }
+                    reqController.sendreject(request.id, reason);
+                    Get.back();
+                  },
+                  child: const Text("Confirm Rejection"),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+}
 }

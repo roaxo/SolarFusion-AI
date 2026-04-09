@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:solarfusion/common/Tcolor.dart';
 
 class InfoTile extends StatelessWidget {
   final IconData icon;
@@ -16,24 +15,30 @@ class InfoTile extends StatelessWidget {
     return Expanded(
       child: Row(
         children: [
-          Icon(icon, size: 14, color: TColor.primary),
+          Icon(icon, size: 14, color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 6),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: TextStyle(color: TColor.placeholder, fontSize: 11),
-              ),
-              Text(
-                value,
-                style: TextStyle(
-                  color: TColor.textDark,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  overflow: TextOverflow.ellipsis,
+                  label,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.tertiary,
+                    fontSize: 11,
+                  ),
                 ),
-              ),
-            ],
+                Text(
+                  value,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,    // onBackground is deprecated
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

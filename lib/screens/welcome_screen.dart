@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:solarfusion/common/theme.dart';
-import 'package:solarfusion/screens/alt_sign_in_screen.dart';
-import 'package:solarfusion/screens/alt_sign_up_screen.dart';
+import 'package:solarfusion/screens/sign_in_screen.dart';
+import 'package:solarfusion/screens/sign_up_screen.dart';
 import 'package:solarfusion/widgets/custom_scaffold.dart';
 import 'package:solarfusion/widgets/welcome_button.dart';
 
-class AltWelcomeScreen extends StatelessWidget {
-  const AltWelcomeScreen({super.key});
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class AltWelcomeScreen extends StatelessWidget {
                   Expanded(
                     child: WelcomeButton(
                       buttonText: "Sign in",
-                      onTap: AltSignInScreen(),
+                      onTap: SignInScreen(),
                       color: Colors.transparent,
                       textColor: Colors.white,
                     ),
@@ -61,7 +61,7 @@ class AltWelcomeScreen extends StatelessWidget {
                   Expanded(
                     child: WelcomeButton(
                       buttonText: 'Sign Up',
-                      onTap: AltSignUpScreen(),
+                      onTap: SignUpScreen(),
                       color: Colors.white,
                       textColor: lightColorScheme.primary ,
                     ),

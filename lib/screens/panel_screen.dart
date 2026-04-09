@@ -2,28 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:solarfusion/controllers/panel_controller.dart';
 import 'package:solarfusion/widgets/panel_card.dart';
-import '../../common/Tcolor.dart';
 
 class PanelScreen extends StatelessWidget {
   const PanelScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final panelCpntroller = Get.find<PanelController>();
+    final panelController = Get.find<PanelController>();
     final scrollController = ScrollController();
+    final colorScheme = Theme.of(context).colorScheme;
 
     scrollController.addListener(() {
       final nearBottom =
           scrollController.position.pixels >=
           scrollController.position.maxScrollExtent - 200;
-      if (nearBottom) panelCpntroller.fetchPanels();
+      if (nearBottom) panelController.fetchPanels();
     });
 
     return Scaffold(
-      backgroundColor: TColor.uiSecondary,
+      backgroundColor: colorScheme.surface,
       body: RefreshIndicator(
-        color: TColor.primary,
-        onRefresh: () => panelCpntroller.fetchPanels(isRefresh: true),
+        color: colorScheme.primary,
+        onRefresh: () => panelController.fetchPanels(isRefresh: true),
         child: CustomScrollView(
           controller: scrollController,
           slivers: [
@@ -32,9 +32,9 @@ class PanelScreen extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    height: 160,
+                    height: 140,
                     decoration: BoxDecoration(
-                      color: TColor.primary,
+                      color: colorScheme.primary,
                       borderRadius: const BorderRadius.only(
                         bottomLeft: Radius.circular(36),
                         bottomRight: Radius.circular(36),
@@ -48,87 +48,29 @@ class PanelScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                GestureDetector(
+                                _headerAction(
+                                  context,
+                                  icon: Icons.arrow_back_ios_new,
                                   onTap: () => Get.back(),
-                                  child: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: TColor.white.withValues(
-                                        alpha: 0.2,
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Icon(
-                                      Icons.arrow_back_ios_new,
-                                      color: TColor.white,
-                                      size: 18,
-                                    ),
-                                  ),
                                 ),
                                 const Spacer(),
                                 Text(
-                                  'My Panels',
+                                  'Panels Installed',
                                   style: TextStyle(
-                                    color: TColor.white,
-                                    fontSize: 18,
+                                    color: colorScheme.onPrimary,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 const Spacer(),
-                                // Refresh button
-                                GestureDetector(
-                                  onTap: () => panelCpntroller.fetchPanels(
-                                    isRefresh: true,
-                                  ),
-                                  child: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: TColor.white.withValues(
-                                        alpha: 0.2,
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Icon(
-                                      Icons.refresh_rounded,
-                                      color: TColor.white,
-                                      size: 18,
-                                    ),
-                                  ),
+                                _headerAction(
+                                  context,
+                                  icon: Icons.refresh_rounded,
+                                  onTap: () => panelController.fetchPanels(isRefresh: true),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 16),
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: TColor.white.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Icon(
-                                    Icons.list_alt_rounded,
-                                    color: TColor.white,
-                                    size: 26,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Panels Installed',
-                                      style: TextStyle(
-                                        color: TColor.white,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 3),
-                                  ],
-                                ),
-                              ],
-                            ),
+                           
                           ],
                         ),
                       ),
@@ -143,14 +85,14 @@ class PanelScreen extends StatelessWidget {
                       () => Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
-                          vertical: 10,
+                          vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: TColor.white,
+                          color: colorScheme.surface,
                           borderRadius: BorderRadius.circular(16),
-                          boxShadow: [
+                         boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.08),
+                              color: colorScheme.primary.withOpacity(0.8),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -163,24 +105,21 @@ class PanelScreen extends StatelessWidget {
                               width: 8,
                               height: 8,
                               decoration: BoxDecoration(
-                                color: panelCpntroller.hasNextPg.value
+                                color: panelController.hasNextPg.value
                                     ? Colors.orange
                                     : Colors.green,
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Obx(
-                              () => Text(
-                                panelCpntroller.hasNextPg.value
-                                    ? 'Scroll down to load more'
-                                    : '${panelCpntroller.panelList.length} loaded · pull to refresh',
-
-                                style: TextStyle(
-                                  color: TColor.primary,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                            const SizedBox(width: 10),
+                            Text(
+                              panelController.hasNextPg.value
+                                  ? 'Scroll to load more'
+                                  : '${panelController.panelList.length} Units Active',
+                              style: TextStyle(
+                                color: colorScheme.primary,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
@@ -194,8 +133,7 @@ class PanelScreen extends StatelessWidget {
 
             // ── Empty state ────────────────────────────────────────
             Obx(() {
-              if (!panelCpntroller.isLoading.value &&
-                  panelCpntroller.panelList.isEmpty) {
+              if (!panelController.isLoading.value && panelController.panelList.isEmpty) {
                 return SliverFillRemaining(
                   child: Center(
                     child: Column(
@@ -204,23 +142,15 @@ class PanelScreen extends StatelessWidget {
                         Icon(
                           Icons.inbox_outlined,
                           size: 64,
-                          color: TColor.placeholder,
+                          color: colorScheme.tertiary,
                         ),
                         const SizedBox(height: 12),
                         Text(
                           'No panels yet',
                           style: TextStyle(
-                            color: TColor.textDark,
+                            color: colorScheme.onSurface,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Pull down to refresh',
-                          style: TextStyle(
-                            color: TColor.secondaryText,
-                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -236,63 +166,43 @@ class PanelScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 40, 20, 8),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (_, i) => PanelCard(panel: panelCpntroller.panelList[i]),
-                    childCount: panelCpntroller.panelList.length,
+                    (_, i) => PanelCard(panel: panelController.panelList[i]),
+                    childCount: panelController.panelList.length,
                   ),
                 ),
               ),
             ),
 
-            // ── Bottom loader / end indicator ──────────────────────
             Obx(() {
-              if (panelCpntroller.isLoading.value) {
+              if (panelController.isLoading.value) {
                 return SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Center(
-                      child: CircularProgressIndicator(color: TColor.primary),
+                      child: CircularProgressIndicator(color: colorScheme.primary),
                     ),
                   ),
                 );
               }
-              if (!panelCpntroller.hasNextPg.value &&
-                  panelCpntroller.panelList.isNotEmpty) {
-                return SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Divider(
-                            color: TColor.uiVariant,
-                            indent: 40,
-                            endIndent: 12,
-                          ),
-                        ),
-                        Text(
-                          'You\'re all caught up',
-                          style: TextStyle(
-                            color: TColor.placeholder,
-                            fontSize: 12,
-                          ),
-                        ),
-                        Expanded(
-                          child: Divider(
-                            color: TColor.uiVariant,
-                            indent: 12,
-                            endIndent: 40,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }
-              return const SliverToBoxAdapter(child: SizedBox(height: 24));
+              return const SliverToBoxAdapter(child: SizedBox(height: 40));
             }),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _headerAction(BuildContext context, {required IconData icon, required VoidCallback onTap}) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: colorScheme.onPrimary.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, color: colorScheme.onPrimary, size: 18),
       ),
     );
   }

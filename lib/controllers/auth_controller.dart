@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:solarfusion/controllers/panel_controller.dart';
 import 'package:solarfusion/controllers/request_controller.dart';
+import 'package:solarfusion/screens/on_board_screen.dart';
+import 'package:solarfusion/screens/sign_in_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/user_model.dart';
 import '../screens/OTP_reset_screen.dart';
 import '../screens/OTP_signUp_screen.dart';
 import '../screens/reset_pass_screen.dart';
-import '../screens/sign_in_screen.dart';
 import '../common/main_tab.dart';
-import '../screens/home_screen.dart';
 import '../services/auth_service.dart';
 
 class AuthController extends GetxController {
@@ -183,7 +183,7 @@ class AuthController extends GetxController {
         emailController.text.trim(),
         otpCode.value,
       );
-      if (resp.statusCode == 200) Get.off(() => MainTabScreen());
+      if (resp.statusCode == 200) Get.off(() => OnBoardScreen());
     } catch (e) {
       Get.snackbar('Verification Failed', e.toString());
     } finally {

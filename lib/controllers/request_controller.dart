@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:solarfusion/controllers/auth_controller.dart';
+import 'package:solarfusion/models/places_model.dart';
 import 'package:solarfusion/models/request_model.dart';
 import 'package:solarfusion/screens/location_picker_screen.dart';
 import 'package:solarfusion/screens/thank_you_screen.dart';
@@ -21,14 +22,16 @@ class RequestController extends GetxController {
 
   var locationPicked = false.obs;
   var pickedLocation = const LatLng(31.1107, 30.9388).obs;
-  var selectedPlaceTypeCode = 0.obs; // 0 = Home, 1 = Factory
-  final placeTypeOptions = {0: 'Home', 1: 'Factory'};
+  var currentStep = 1.obs;
 
   var pendingList = <RequestModel>[].obs;
   var historyList = <RequestModel>[].obs;
   int currentPage = 1;
   var hasNextPage = true;
   var showPending = true.obs;
+
+  var placeTypes = <PlacesModel>[].obs;
+  var selectedPlace = 0.obs;
 
   @override
   void onClose() {
@@ -37,15 +40,78 @@ class RequestController extends GetxController {
     roofAreaController.dispose();
     placeAreaController.dispose();
     addressController.dispose();
+    numOfHighDevicesController.removeListener(_updateStep);
+    numOfHomeResidentController.removeListener(_updateStep);
+    roofAreaController.removeListener(_updateStep);
+    placeAreaController.removeListener(_updateStep);
+    addressController.removeListener(_updateStep);
     super.onClose();
   }
 
   @override
   void onInit() {
     super.onInit();
+
+    numOfHighDevicesController.addListener(_updateStep);
+    numOfHomeResidentController.addListener(_updateStep);
+    roofAreaController.addListener(_updateStep);
+    placeAreaController.addListener(_updateStep);
+    addressController.addListener(_updateStep);
+
+    ever(locationPicked, (_) => _updateStep());
+
     final token = Get.find<AuthController>().token.value;
     if (token.isNotEmpty) fetchRequests();
+    if (token.isNotEmpty) fetchPlaces();
   }
+
+  void _updateStep() {
+    final hasDetails =
+        numOfHighDevicesController.text.isNotEmpty &&
+        numOfHomeResidentController.text.isNotEmpty &&
+        roofAreaController.text.isNotEmpty &&
+        placeAreaController.text.isNotEmpty &&
+        addressController.text.isNotEmpty;
+
+    final hasLocation = locationPicked.value;
+
+    if (hasDetails && hasLocation) {
+      currentStep.value = 3;
+    } else if (hasDetails) {
+      currentStep.value = 2;
+    } else {
+      currentStep.value = 1;
+    }
+  }
+
+Future<void> fetchPlaces() async {
+  isLoading.value = true;
+  try {
+    final resp = await reqService.getPlaceTypeDropDown();
+    
+    // Check if the data exists where you expect it
+    if (resp.statusCode == 200 && resp.data != null) {
+      final List? rawData = resp.data['data']; // Ensure this matches your API structure
+      
+      if (rawData != null) {
+        // assignAll is the standard for GetX RxLists
+        placeTypes.assignAll(
+          rawData.map((e) => PlacesModel.fromJson(e)).toList()
+        );
+
+        if (placeTypes.isNotEmpty) {
+          selectedPlace.value = placeTypes.first.id;
+        }
+      } else {
+        print("API Success but 'data' field is null/empty");
+      }
+    }
+  } catch (e) {
+    print("Error loading types: $e");
+  } finally {
+    isLoading.value = false;
+  }
+}
 
   Future<void> openMapPicker() async {
     final LatLng? result = await Get.to(() => LocationPickerScreen());
@@ -72,7 +138,7 @@ class RequestController extends GetxController {
         'lat': pickedLocation.value.latitude,
         'lng': pickedLocation.value.longitude,
         'address': addressController.text,
-        'placeTypeCode': selectedPlaceTypeCode.value,
+        'placeTypeCode': selectedPlace.value ?? 0,
       };
       final resp = await reqService.sendRequest(placeData);
 
@@ -147,12 +213,8 @@ class RequestController extends GetxController {
 
   Future<void> sendAccept(int requestId) async {
     isLoading.value = true;
-    // final token = Get.find<AuthController>().token.value;
-    // print("REQUEST ID: $requestId");
     try {
-      // print(requestId);
       final resp = await reqService.acceptRequest(requestId);
-      // print(resp);
 
       if (resp.statusCode == 200) {
         pendingList.removeWhere((item) => item.id == requestId);
@@ -185,5 +247,9 @@ class RequestController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void goToStep(int step) {
+    currentStep.value = step;
   }
 }

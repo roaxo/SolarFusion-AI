@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
-import '../common/Tcolor.dart';
 
 class CustomTextfield extends StatelessWidget {
   final TextEditingController controller;
@@ -60,7 +59,7 @@ class CustomTextfield extends StatelessWidget {
 
           filled: true,
 
-          fillColor: const Color(0xfff5f5f5),
+          fillColor: Theme.of(context).colorScheme.surfaceVariant,
 
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
@@ -68,27 +67,30 @@ class CustomTextfield extends StatelessWidget {
             vertical: 12,
           ),
 
+
           suffixIcon: suffixIcon,
 
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(25),
 
             borderSide: BorderSide(
-              color: hasText.value ? TColor.primary : TColor.placeholder,
+              color: hasText.value ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.outlineVariant,
 
               width: 1.5,
             ),
           ),
 
+
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(25),
 
-            borderSide: BorderSide(color: TColor.primary, width: 2),
+            borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2),
           ),
 
           hintText: hintText,
+
           hintStyle: TextStyle(
-            color: TColor.placeholder,
+            color: Theme.of(context).colorScheme.onTertiary.withValues(alpha: 0.7),
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -97,3 +99,4 @@ class CustomTextfield extends StatelessWidget {
     );
   }
 }
+

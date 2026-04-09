@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:solarfusion/common/Tcolor.dart';
 import 'package:solarfusion/controllers/panel_controller.dart';
 import 'package:solarfusion/models/panel_model.dart';
 
+
 class UpdatePanelScreen extends StatelessWidget {
   final PanelModel panel;
-  UpdatePanelScreen({required this.panel});
+  UpdatePanelScreen({super.key, required this.panel});
 
   final panelController = Get.find<PanelController>();
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      backgroundColor: TColor.uiSecondary,
+      backgroundColor: colorScheme.surface,
       body: CustomScrollView(
         slivers: [
           // ── Hero Header ───────────────────────────────────────────
@@ -24,7 +26,7 @@ class UpdatePanelScreen extends StatelessWidget {
                 Container(
                   height: 185,
                   decoration: BoxDecoration(
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     borderRadius: const BorderRadius.only(
                       bottomLeft: Radius.circular(36),
                       bottomRight: Radius.circular(36),
@@ -43,18 +45,18 @@ class UpdatePanelScreen extends StatelessWidget {
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: TColor.white.withValues(alpha: 0.2),
+                                    color: colorScheme.onPrimary.withOpacity(0.2),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Icon(Icons.arrow_back_ios_new,
-                                      color: TColor.white, size: 18),
+                                      color: colorScheme.onPrimary, size: 18),
                                 ),
                               ),
                               const Spacer(),
                               Text(
                                 'Update Panel',
                                 style: TextStyle(
-                                  color: TColor.white,
+                                  color: colorScheme.onPrimary,
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -69,11 +71,11 @@ class UpdatePanelScreen extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: TColor.white.withValues(alpha: 0.15),
+                                  color: colorScheme.onPrimary.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Icon(Icons.solar_power_rounded,
-                                    color: TColor.white, size: 26),
+                                    color: colorScheme.onPrimary, size: 26),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -83,7 +85,7 @@ class UpdatePanelScreen extends StatelessWidget {
                                     Text(
                                       panel.name,
                                       style: TextStyle(
-                                        color: TColor.white,
+                                        color: colorScheme.onPrimary,
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -94,14 +96,12 @@ class UpdatePanelScreen extends StatelessWidget {
                                       children: [
                                         Icon(Icons.qr_code_rounded,
                                             size: 11,
-                                            color: TColor.white
-                                                .withValues(alpha: 0.7)),
+                                            color: colorScheme.onPrimary.withOpacity(0.7)),
                                         const SizedBox(width: 4),
                                         Text(
                                           panel.panelSerial,
                                           style: TextStyle(
-                                            color: TColor.white
-                                                .withValues(alpha: 0.8),
+                                            color: colorScheme.onPrimary.withOpacity(0.8),
                                             fontSize: 12,
                                             letterSpacing: 0.4,
                                           ),
@@ -115,13 +115,13 @@ class UpdatePanelScreen extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 5),
                                 decoration: BoxDecoration(
-                                  color: TColor.white.withValues(alpha: 0.2),
+                                  color: colorScheme.onPrimary.withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
                                   '#${panel.id}',
                                   style: TextStyle(
-                                    color: TColor.white,
+                                    color: colorScheme.onPrimary,
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -143,11 +143,11 @@ class UpdatePanelScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 10),
                     decoration: BoxDecoration(
-                      color: TColor.white,
+                      color: colorScheme.surface,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
+                          color: colorScheme.shadow.withOpacity(0.08),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -157,12 +157,12 @@ class UpdatePanelScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.info_outline_rounded,
-                            size: 14, color: TColor.primary),
+                            size: 14, color: colorScheme.primary),
                         const SizedBox(width: 6),
                         Text(
-                          'Leave empty to keep its current value',
+                          'Leave empty to keep current value',
                           style: TextStyle(
-                            color: TColor.secondaryText,
+                            color: colorScheme.onSurface.withOpacity(0.7),
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -180,19 +180,19 @@ class UpdatePanelScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 42, 20, 32),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-
-                // ── General section ───────────────────────────────
-                _buildSectionLabel('General Info', Icons.info_outline_rounded),
+                _buildSectionLabel(context, 'General Info', Icons.info_outline_rounded),
                 const SizedBox(height: 12),
-                _buildCard(children: [
+                _buildCard(context, children: [
                   _buildField(
+                    context,
                     label: 'Panel Name',
                     hint: panel.name,
                     controller: panelController.nameCtrl,
                     icon: Icons.solar_power_rounded,
                   ),
-                  _buildDivider(),
+                  _buildDivider(context),
                   _buildField(
+                    context,
                     label: 'Serial Number',
                     hint: panel.panelSerial,
                     controller: panelController.panelSerialCtrl,
@@ -201,28 +201,29 @@ class UpdatePanelScreen extends StatelessWidget {
                 ]),
 
                 const SizedBox(height: 20),
-
-                // ── Specs section ─────────────────────────────────
-                _buildSectionLabel('Specifications', Icons.tune_rounded),
+                _buildSectionLabel(context, 'Specifications', Icons.tune_rounded),
                 const SizedBox(height: 12),
-                _buildCard(children: [
+                _buildCard(context, children: [
                   _buildField(
+                    context,
                     label: 'Panel Area (m²)',
                     hint: '${panel.area}',
                     controller: panelController.areaCtrl,
                     icon: Icons.square_foot_outlined,
                     keyboardType: TextInputType.number,
                   ),
-                  _buildDivider(),
+                  _buildDivider(context),
                   _buildField(
+                    context,
                     label: 'Ability (kW)',
                     hint: '${panel.ability}',
                     controller: panelController.abilityCtrl,
                     icon: Icons.bolt_rounded,
                     keyboardType: TextInputType.number,
                   ),
-                  _buildDivider(),
+                  _buildDivider(context),
                   _buildField(
+                    context,
                     label: 'Price (\$)',
                     hint: '${panel.price}',
                     controller: panelController.priceCtrl,
@@ -232,12 +233,11 @@ class UpdatePanelScreen extends StatelessWidget {
                 ]),
 
                 const SizedBox(height: 20),
-
-                // ── Location section ──────────────────────────────
-                _buildSectionLabel('Location', Icons.location_on_outlined),
+                _buildSectionLabel(context, 'Location', Icons.location_on_outlined),
                 const SizedBox(height: 12),
-                _buildCard(children: [
+                _buildCard(context, children: [
                   _buildField(
+                    context,
                     label: 'Latitude',
                     hint: '${panel.lat}',
                     controller: panelController.latCtrl,
@@ -245,8 +245,9 @@ class UpdatePanelScreen extends StatelessWidget {
                     keyboardType: const TextInputType.numberWithOptions(
                         decimal: true, signed: true),
                   ),
-                  _buildDivider(),
+                  _buildDivider(context),
                   _buildField(
+                    context,
                     label: 'Longitude',
                     hint: '${panel.lng}',
                     controller: panelController.lngCtrl,
@@ -257,12 +258,11 @@ class UpdatePanelScreen extends StatelessWidget {
                 ]),
 
                 const SizedBox(height: 20),
-
-                // ── Reference section ─────────────────────────────
-                _buildSectionLabel('Reference', Icons.link_rounded),
+                _buildSectionLabel(context, 'Reference', Icons.link_rounded),
                 const SizedBox(height: 12),
-                _buildCard(children: [
+                _buildCard(context, children: [
                   _buildField(
+                    context,
                     label: 'Request ID',
                     hint: '${panel.requestId}',
                     controller: panelController.requestIdCtrl,
@@ -278,16 +278,6 @@ class UpdatePanelScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 54,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: TColor.primary,
-                          disabledBackgroundColor:
-                              TColor.primary.withValues(alpha: 0.6),
-                          elevation: 0,
-                          shadowColor: Colors.transparent,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
                         onPressed: panelController.isLoading.value
                             ? null
                             : () => panelController.updatePanel(panel.id),
@@ -296,27 +286,11 @@ class UpdatePanelScreen extends StatelessWidget {
                                 height: 22,
                                 width: 22,
                                 child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: TColor.white,
+                                  strokeWidth: 2,
+                                  color: colorScheme.onPrimary,
                                 ),
                               )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.save_rounded,
-                                      color: TColor.white, size: 18),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Save Changes',
-                                    style: TextStyle(
-                                      color: TColor.white,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            : const Text('Save Changes'),
                       ),
                     )),
                 const SizedBox(height: 16),
@@ -328,41 +302,42 @@ class UpdatePanelScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionLabel(String title, IconData icon) {
+  Widget _buildSectionLabel(BuildContext context, String title, IconData icon) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         Container(
           width: 3,
           height: 16,
           decoration: BoxDecoration(
-            color: TColor.primary,
+            color: colorScheme.primary,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
         const SizedBox(width: 8),
-        Icon(icon, size: 15, color: TColor.primary),
+        Icon(icon, size: 15, color: colorScheme.primary),
         const SizedBox(width: 6),
         Text(
           title,
           style: TextStyle(
-            color: TColor.textDark,
+            color: colorScheme.onSurface,
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            letterSpacing: 0.2,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildCard({required List<Widget> children}) {
+  Widget _buildCard(BuildContext context, {required List<Widget> children}) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: TColor.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
+            color: colorScheme.shadow.withOpacity(0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -372,52 +347,52 @@ class UpdatePanelScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDivider() => Divider(
-        color: TColor.uiVariant,
+  Widget _buildDivider(BuildContext context) => Divider(
+        color: Theme.of(context).colorScheme.outlineVariant,
         height: 1,
         indent: 16,
         endIndent: 16,
       );
 
-  Widget _buildField({
+  Widget _buildField(
+    BuildContext context, {
     required String label,
     required String hint,
     required TextEditingController controller,
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
   }) {
+    final colorScheme = Theme.of(context).colorScheme;
     return TextField(
       controller: controller,
       keyboardType: keyboardType,
       style: TextStyle(
-        color: TColor.textDark,
+        color: colorScheme.onSurface,
         fontSize: 15,
         fontWeight: FontWeight.w500,
       ),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-          color: TColor.primary.withValues(alpha: 0.8),
+          color: colorScheme.primary.withOpacity(0.8),
           fontSize: 13,
-          fontWeight: FontWeight.w500,
         ),
         hintText: hint,
         hintStyle: TextStyle(
-          color: TColor.placeholder,
+          color: colorScheme.tertiary,
           fontSize: 14,
         ),
         prefixIcon: Container(
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
-            color: TColor.primary.withValues(alpha: 0.1),
+            color: colorScheme.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(9),
           ),
-          child: Icon(icon, color: TColor.primary, size: 16),
+          child: Icon(icon, color: colorScheme.primary, size: 16),
         ),
         border: InputBorder.none,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
       ),
     );
   }

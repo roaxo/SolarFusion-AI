@@ -5,7 +5,6 @@ import 'package:solarfusion/screens/panel_screen.dart';
 import 'package:solarfusion/screens/past_requests_screen.dart';
 import 'package:solarfusion/screens/request_panel_screen.dart';
 
-import '../screens/placeholder_screen.dart';
 import '../screens/profile_screen.dart';
 
 
@@ -27,7 +26,7 @@ class MainTabController extends GetxController{
       case 4:
         return  RequestPanelScreen();
       default:
-        return  PlaceholderScreen();
+        return  HomeScreen();
     }
   }
 

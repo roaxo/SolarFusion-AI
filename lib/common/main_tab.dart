@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:solarfusion/common/Tcolor.dart';
+import 'package:solarfusion/widgets/tab_button.dart';
 
 import '../controllers/main_tab_controller.dart';
-import '../widgets/tab_button.dart';
 
 class MainTabScreen extends StatelessWidget {
   MainTabScreen({super.key});
@@ -19,7 +18,7 @@ class MainTabScreen extends StatelessWidget {
           child: controller.currentPage,
         ),
       ),
-      backgroundColor: const Color(0xfff5f5f5),
+      backgroundColor: Theme.of(context).colorScheme.surfaceVariant,
       floatingActionButtonLocation:
           FloatingActionButtonLocation.miniCenterDocked,
       floatingActionButton: SizedBox(
@@ -30,22 +29,24 @@ class MainTabScreen extends StatelessWidget {
             onPressed: () => controller.selectTab(2),
             shape: const CircleBorder(),
             backgroundColor: controller.selectedTab.value == 2
-                ? TColor.primary
-                : TColor.placeholder,
+                ? Theme.of(context).colorScheme.primary
+                : Theme.of(context).colorScheme.outlineVariant,
             child: Image.asset(
               "assets/images/tab_home.png",
               width: 30,
               height: 30,
             ),
-          ),  
+          ),
         ),
       ),
+
       bottomNavigationBar: Obx(
         () => BottomAppBar(
-          surfaceTintColor: TColor.white,
-          shadowColor: Colors.black,
+          surfaceTintColor: Theme.of(context).colorScheme.surface,
+          shadowColor: Theme.of(context).colorScheme.shadow,
           elevation: 1,
           notchMargin: 12,
+
           height: 64,
           shape: const CircularNotchedRectangle(),
           child: SafeArea(

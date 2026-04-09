@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_pin_field/otp_pin_field.dart';
+import 'package:solarfusion/common/theme.dart';
 
-import '../common/Tcolor.dart';
 import '../controllers/auth_controller.dart';
 
 class OtpSignupScreen extends StatelessWidget {
@@ -14,9 +14,10 @@ class OtpSignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String email = authController.txtEmail.text.trim();
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xffffffff),
+      backgroundColor: colorScheme.surface,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -27,7 +28,7 @@ class OtpSignupScreen extends StatelessWidget {
                 Text(
                   "Verification",
                   style: TextStyle(
-                    color: TColor.primaryText,
+                    color: colorScheme.onSurface,
                     fontSize: 30,
                     fontWeight: FontWeight.w800,
                   ),
@@ -37,7 +38,7 @@ class OtpSignupScreen extends StatelessWidget {
                   "We have sent an OTP to your email",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: TColor.secondaryText,
+                    color: colorScheme.tertiary,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
@@ -47,7 +48,7 @@ class OtpSignupScreen extends StatelessWidget {
                   email,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: TColor.primary,
+                    color: colorScheme.primary,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -65,27 +66,24 @@ class OtpSignupScreen extends StatelessWidget {
                   onChange: (newCode) {
                     authController.otpCode.value = newCode;
                   },
-
                   fieldWidth: 42,
                   fieldHeight: 55,
-
                   otpPinFieldStyle: OtpPinFieldStyle(
-                    textStyle: const TextStyle(
+                    textStyle: TextStyle(
                       fontSize: 22.0,
-                      color: Colors.black,
+                      color: colorScheme.onSurface, // Dynamic text color
                     ),
                     defaultFieldBorderColor: Colors.transparent,
-                    activeFieldBorderColor: TColor.primary,
-                    defaultFieldBackgroundColor: TColor.textfield,
-                    activeFieldBackgroundColor: TColor.textfield,
+                    activeFieldBorderColor: colorScheme.primary,
+                    // Using secondary with opacity for a modern look
+                    defaultFieldBackgroundColor: colorScheme.secondary.withOpacity(0.1),
+                    activeFieldBackgroundColor: colorScheme.surface,
                   ),
-
                   maxLength: 6,
                   showCursor: true,
-                  cursorColor: TColor.primary,
+                  cursorColor: colorScheme.primary,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  otpPinFieldDecoration:
-                      OtpPinFieldDecoration.defaultPinBoxDecoration,
+                  otpPinFieldDecoration: OtpPinFieldDecoration.defaultPinBoxDecoration,
                 ),
 
                 const SizedBox(height: 60),
@@ -100,15 +98,16 @@ class OtpSignupScreen extends StatelessWidget {
                       Text(
                         "Didn't Receive? ",
                         style: TextStyle(
-                          color: TColor.secondaryText,
+                          color: colorScheme.tertiary,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
+                      const SizedBox(width: 5),
                       Text(
                         "Click Here",
                         style: TextStyle(
-                          color: TColor.primary,
+                          color: colorScheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),

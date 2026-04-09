@@ -43,4 +43,8 @@ class RequestService extends GetxService {
   Future<Response> deletePanel(int requestId) async {
     return _dio.get("/api/SolarPanel/SoftDeleteAndActivate/{id}");
   }
+
+  Future<Response> getPlaceTypeDropDown() async {
+    return _dio.get('/api/OwnerPlaceInfo/GetPlaceTypeDropDownList');
+  }
 }

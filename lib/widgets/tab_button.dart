@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../common/Tcolor.dart';
-
-
 class TabButton extends StatelessWidget {
   final void Function()? onTap;
   final String title;
@@ -18,6 +15,7 @@ class TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -28,13 +26,13 @@ class TabButton extends StatelessWidget {
             icon,
             width: 15,
             height: 15,
-            color: isSelected ? TColor.primary : TColor.placeholder,
+            color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
           ),
           const SizedBox(height: 4),
           Text(
             title,
             style: TextStyle(
-              color: isSelected ? TColor.primary : TColor.placeholder,
+              color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
@@ -44,3 +42,4 @@ class TabButton extends StatelessWidget {
     );
   }
 }
+

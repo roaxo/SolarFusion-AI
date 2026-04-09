@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:solarfusion/screens/alt_welcome_screen.dart';
+import 'package:solarfusion/screens/welcome_screen.dart';
 import 'package:video_player/video_player.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -60,7 +60,7 @@ class _SplashScreenState extends State<SplashScreen>
         context,
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 700),
-          pageBuilder: (_, __, ___) => AltWelcomeScreen(),
+          pageBuilder: (_, __, ___) => WelcomeScreen(),
           transitionsBuilder: (_, animation, __, child) {
             final scale = Tween<double>(begin: 0.8, end: 1.0).animate(
               CurvedAnimation(parent: animation, curve: Curves.easeOutExpo),

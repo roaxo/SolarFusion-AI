@@ -4,15 +4,17 @@ import 'package:solarfusion/widgets/history_card.dart';
 import 'package:solarfusion/widgets/pending_card.dart';
 import 'package:solarfusion/widgets/tab_pill.dart';
 import '../../controllers/request_controller.dart';
-import '../../common/Tcolor.dart';
+
+// Import your controller and widgets (TabPill, PendingCard, etc.)
 
 class PastRequestsScreen extends StatelessWidget {
-  const PastRequestsScreen({super.key});
+  const PastRequestsScreen({super.key}); // Added const
 
   @override
   Widget build(BuildContext context) {
     final reqController = Get.find<RequestController>();
     final scrollController = ScrollController();
+    final colorScheme = Theme.of(context).colorScheme;
 
     // Trigger fetchRequests when user scrolls near the bottom
     scrollController.addListener(() {
@@ -23,8 +25,9 @@ class PastRequestsScreen extends StatelessWidget {
     });
 
     return Scaffold(
+      backgroundColor: colorScheme.surface, // Background follows theme
       body: RefreshIndicator(
-        color: TColor.primary,
+        color: colorScheme.primary,
         onRefresh: () => reqController.fetchRequests(isRefresh: true),
         child: CustomScrollView(
           controller: scrollController,
@@ -36,7 +39,7 @@ class PastRequestsScreen extends StatelessWidget {
                   Container(
                     height: 160,
                     decoration: BoxDecoration(
-                      color: TColor.primary,
+                      color: colorScheme.primary,
                       borderRadius: const BorderRadius.only(
                         bottomLeft: Radius.circular(36),
                         bottomRight: Radius.circular(36),
@@ -56,23 +59,21 @@ class PastRequestsScreen extends StatelessWidget {
                                   child: Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: TColor.white.withValues(
-                                        alpha: 0.2,
-                                      ),
+                                      color: colorScheme.onPrimary.withOpacity(0.2),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Icon(
                                       Icons.arrow_back_ios_new,
-                                      color: TColor.white,
+                                      color: colorScheme.onPrimary,
                                       size: 18,
                                     ),
                                   ),
                                 ),
                                 const Spacer(),
                                 Text(
-                                  'Solar Panel Requests',
+                                  'My panels',
                                   style: TextStyle(
-                                    color: TColor.white,
+                                    color: colorScheme.onPrimary,
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -80,20 +81,16 @@ class PastRequestsScreen extends StatelessWidget {
                                 const Spacer(),
                                 // Refresh button
                                 GestureDetector(
-                                  onTap: () => reqController.fetchRequests(
-                                    isRefresh: true,
-                                  ),
+                                  onTap: () => reqController.fetchRequests(isRefresh: true),
                                   child: Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: TColor.white.withValues(
-                                        alpha: 0.2,
-                                      ),
+                                      color: colorScheme.onPrimary.withOpacity(0.2),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Icon(
                                       Icons.refresh_rounded,
-                                      color: TColor.white,
+                                      color: colorScheme.onPrimary,
                                       size: 18,
                                     ),
                                   ),
@@ -112,16 +109,13 @@ class PastRequestsScreen extends StatelessWidget {
                     right: 24,
                     child: Obx(
                       () => Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                         decoration: BoxDecoration(
-                          color: TColor.white,
+                          color: colorScheme.surface, // Card background
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.08),
+                              color: colorScheme.primary.withOpacity(0.8),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -145,16 +139,14 @@ class PastRequestsScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-
                             const SizedBox(height: 15),
-
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   '${reqController.pendingList.length} Orders - ',
                                   style: TextStyle(
-                                    color: TColor.textDark,
+                                    color: colorScheme.onSurface.withOpacity(0.7),
                                     fontSize: 12,
                                   ),
                                 ),
@@ -164,7 +156,7 @@ class PastRequestsScreen extends StatelessWidget {
                                       ? 'Scroll to load more'
                                       : 'All requests loaded',
                                   style: TextStyle(
-                                    color: TColor.primary,
+                                    color: colorScheme.primary,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -194,13 +186,13 @@ class PastRequestsScreen extends StatelessWidget {
                         Icon(
                           Icons.inbox_outlined,
                           size: 64,
-                          color: TColor.placeholder,
+                          color: colorScheme.tertiary,
                         ),
                         const SizedBox(height: 12),
                         Text(
                           'No requests yet',
                           style: TextStyle(
-                            color: TColor.textDark,
+                            color: colorScheme.onSurface,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
@@ -209,7 +201,7 @@ class PastRequestsScreen extends StatelessWidget {
                         Text(
                           'Pull down to refresh',
                           style: TextStyle(
-                            color: TColor.secondaryText,
+                            color: colorScheme.tertiary,
                             fontSize: 13,
                           ),
                         ),
@@ -224,17 +216,13 @@ class PastRequestsScreen extends StatelessWidget {
             // ── Request cards ──────────────────────────────────────
             Obx(() {
               final isPending = reqController.showPending.value;
-              final list = isPending
-                  ? reqController.pendingList
-                  : reqController.historyList;
+              final list = isPending ? reqController.pendingList : reqController.historyList;
 
               return SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 70, 20, 8),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (_, i) => isPending
-                        ? PendingCard(request: list[i])
-                        : HistoryCard(request: list[i]),
+                    (_, i) => isPending ? PendingCard(request: list[i]) : HistoryCard(request: list[i]),
                     childCount: list.length,
                   ),
                 ),
@@ -248,13 +236,12 @@ class PastRequestsScreen extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Center(
-                      child: CircularProgressIndicator(color: TColor.primary),
+                      child: CircularProgressIndicator(color: colorScheme.primary),
                     ),
                   ),
                 );
               }
-              if (!reqController.hasNextPage &&
-                  reqController.pendingList.isNotEmpty) {
+              if (!reqController.hasNextPage && listNotEmpty(reqController)) {
                 return SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -263,7 +250,7 @@ class PastRequestsScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Divider(
-                            color: TColor.uiVariant,
+                            color: colorScheme.outlineVariant,
                             indent: 40,
                             endIndent: 12,
                           ),
@@ -271,13 +258,13 @@ class PastRequestsScreen extends StatelessWidget {
                         Text(
                           'You\'re all caught up',
                           style: TextStyle(
-                            color: TColor.placeholder,
+                            color: colorScheme.tertiary,
                             fontSize: 12,
                           ),
                         ),
                         Expanded(
                           child: Divider(
-                            color: TColor.uiVariant,
+                            color: colorScheme.outlineVariant,
                             indent: 12,
                             endIndent: 40,
                           ),
@@ -294,8 +281,10 @@ class PastRequestsScreen extends StatelessWidget {
       ),
     );
   }
+
+  bool listNotEmpty(RequestController rc) {
+    return rc.showPending.value ? rc.pendingList.isNotEmpty : rc.historyList.isNotEmpty;
+  }
 }
 
-// ── Request Card ───────────────────────────────────────────────────
 
-// ── Info tile ──────────────────────────────────────────────────────

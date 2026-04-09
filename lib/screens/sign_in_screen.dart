@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:solarfusion/common/theme.dart';
 import 'package:solarfusion/controllers/auth_controller.dart';
-import 'package:solarfusion/screens/alt_sign_up_screen.dart';
+import 'package:solarfusion/screens/sign_up_screen.dart';
 import 'package:solarfusion/screens/forgot_password_screen.dart';
 import 'package:solarfusion/widgets/alt_custom_text_feild.dart';
 import 'package:solarfusion/widgets/custom_scaffold.dart';
 import 'package:icons_plus/icons_plus.dart';
 
-class AltSignInScreen extends StatefulWidget {
-  const AltSignInScreen({super.key});
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
 
   @override
-  State<AltSignInScreen> createState() => _AltSignInScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _AltSignInScreenState extends State<AltSignInScreen> {
+class _SignInScreenState extends State<SignInScreen> {
   final authController = Get.find<AuthController>();
-
   final _formSignInKey = GlobalKey<FormState>();
   var rememberPassword = true.obs;
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return CustomScaffold(
       child: Column(
         children: [
-          Expanded(flex: 1, child: SizedBox(height: 10)),
+          const Expanded(flex: 1, child: SizedBox(height: 10)),
           Expanded(
             flex: 7,
             child: Container(
               padding: const EdgeInsets.fromLTRB(25.0, 45.0, 25.0, 20.0),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: colorScheme.surface, // Dynamic background
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(40.0),
                   topRight: Radius.circular(40.0),
                 ),
@@ -41,7 +41,6 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
               child: SingleChildScrollView(
                 child: Form(
                   key: _formSignInKey,
-
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -50,7 +49,7 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                         style: TextStyle(
                           fontSize: 30.0,
                           fontWeight: FontWeight.w900,
-                          color: lightColorScheme.primary,
+                          color: colorScheme.primary, // Dynamic primary
                         ),
                       ),
                       const SizedBox(height: 40.0),
@@ -62,7 +61,6 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                             : null,
                         controller: authController.txtEmail,
                       ),
-
                       const SizedBox(height: 25.0),
                       AltCustomTextField(
                         label: 'Password',
@@ -74,7 +72,6 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                         controller: authController.txtPass,
                       ),
                       const SizedBox(height: 25.0),
-
                       Obx(
                         () => Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -86,23 +83,23 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                                   onChanged: (bool? value) {
                                     rememberPassword.value = value!;
                                   },
-                                  activeColor: lightColorScheme.primary,
+                                  activeColor: colorScheme.primary,
                                 ),
-                                const Text(
+                                Text(
                                   'Remember me',
-                                  style: TextStyle(color: Colors.black45),
+                                  style: TextStyle(
+                                    color: colorScheme.onSurface.withOpacity(0.6),
+                                  ),
                                 ),
                               ],
                             ),
                             GestureDetector(
-                              onTap: () {
-                                Get.to(() => ForgotPasswordScreen());
-                              },
+                              onTap: () => Get.to(() =>  ForgotPasswordScreen()),
                               child: Text(
                                 'Forget password?',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: lightColorScheme.primary,
+                                  color: colorScheme.primary,
                                 ),
                               ),
                             ),
@@ -116,51 +113,41 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                           onPressed: () {
                             if (_formSignInKey.currentState!.validate() &&
                                 rememberPassword.value) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Processing Data'),
-                                ),
-                              );
+                              authController.signIn();
                             } else if (!rememberPassword.value) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Please agree to the processing of personal data',
-                                  ),
-                                ),
+                              Get.snackbar(
+                                'Action Required',
+                                'Please agree to the processing of personal data',
+                                snackPosition: SnackPosition.BOTTOM,
                               );
                             }
-
-                            authController.signIn();
                           },
                           child: const Text('Sign In'),
                         ),
                       ),
                       const SizedBox(height: 20.0),
-
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
                             child: Divider(
                               thickness: 0.7,
-                              color: Colors.grey.withOpacity(0.5),
+                              color: colorScheme.outlineVariant,
                             ),
                           ),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 0,
-                              horizontal: 10,
-                            ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: Text(
                               'Continue with',
-                              style: TextStyle(color: Colors.black45),
+                              style: TextStyle(
+                                color: colorScheme.onSurface.withOpacity(0.6),
+                              ),
                             ),
                           ),
                           Expanded(
                             child: Divider(
                               thickness: 0.7,
-                              color: Colors.grey.withOpacity(0.5),
+                              color: colorScheme.outlineVariant,
                             ),
                           ),
                         ],
@@ -171,32 +158,31 @@ class _AltSignInScreenState extends State<AltSignInScreen> {
                         children: [
                           GestureDetector(
                             onTap: () => authController.loginWithGoogle(),
-                            child: Logo(Logos.google),
+                            child: Logo(Logos.google, size: 35), // Added size
                           ),
                           GestureDetector(
                             onTap: () => authController.loginWithLinkedIn(),
-                            child: Logo(Logos.linkedin),
+                            child: Logo(Logos.linkedin, size: 35), // Added size
                           ),
                         ],
                       ),
                       const SizedBox(height: 25.0),
-
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text(
+                          Text(
                             'Don\'t have an account? ',
-                            style: TextStyle(color: Colors.black45),
+                            style: TextStyle(
+                              color: colorScheme.onSurface.withOpacity(0.6),
+                            ),
                           ),
                           GestureDetector(
-                            onTap: () {
-                              Get.to(() => AltSignUpScreen());
-                            },
+                            onTap: () => Get.to(() => const SignUpScreen()),
                             child: Text(
                               'Sign up',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: lightColorScheme.primary,
+                                color: colorScheme.primary,
                               ),
                             ),
                           ),

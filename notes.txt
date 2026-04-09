@@ -4,47 +4,29 @@ roaakhelghandour@gmail.com
 mohamedaboelez334@gmail.com
 Mohamed.123
 
-login token registriation
-dark mode/light mode switch
-
 animation
 better error ui
 apk link
-
-
-remove the top bit where the wifi/battary is showing
-dark mode/light mode switch
-add animation in splash screen
+login token registriation
 fix the token bugs
 localization
-change the colors - same as website (same identity)
-
-//panel requests
-make container more sharp
-fix the pop up menu
-
-//update
-remove title and add the name
-
-//panel order
-leave top still
-
-
-wednesday
-
-token debug
-light : white, blue | dark: black, blue
-splash model
-colors
-fix top position
+fix the sign up flow with the onboard
+placeType endpoint
+stack position 
+back button at sign up
+make a pic instead of the blank blue? 
 
 
 
 
 
-extract the white container
-
-IMPORTANT:
-fix the sign uo flow
+      "userName": "roaxo",
+      "email": "roaakhelghandour@gmail.com",
+      "nationalNumber": null,
+      "phoneNumber": "94857663844",
+      "address": null,
+      "profileImage": null,
+      "roleId": 3,
+      "role": "User"
 
 
