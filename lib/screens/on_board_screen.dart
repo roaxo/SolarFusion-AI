@@ -57,11 +57,11 @@ class _OnBoardScreenState extends State<OnBoardScreen> {
                     children: [
                       Container(
                         width: media.width,
-                        height: media.width * 0.7, // Slightly adjusted height
+                        height: media.width * 0.8, 
                         alignment: Alignment.center,
                         child: Image.asset(
                           pObj["image"]!,
-                          width: media.width * 0.65,
+                          width: media.width * 0.8,
                           fit: BoxFit.contain,
                         ),
                       ),

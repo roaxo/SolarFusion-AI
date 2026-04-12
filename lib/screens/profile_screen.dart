@@ -252,6 +252,8 @@ class ProfileScreen extends GetView<AuthController> {
                 ),
               ),
             ),
+            
+
 
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 20),

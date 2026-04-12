@@ -1,32 +1,17 @@
 roaakhelghandour@gmail.com
+roaaelghandour28@gmail.com
 12Rz#$567
 
 mohamedaboelez334@gmail.com
 Mohamed.123
 
-animation
 better error ui
 apk link
-login token registriation
-fix the token bugs
 localization
-fix the sign up flow with the onboard
-placeType endpoint
 stack position 
-back button at sign up
-make a pic instead of the blank blue? 
+make the otp screens blue
+better place for dark/light button
+update profile error
 
-
-
-
-
-      "userName": "roaxo",
-      "email": "roaakhelghandour@gmail.com",
-      "nationalNumber": null,
-      "phoneNumber": "94857663844",
-      "address": null,
-      "profileImage": null,
-      "roleId": 3,
-      "role": "User"
 
 

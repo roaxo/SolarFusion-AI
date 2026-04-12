@@ -61,8 +61,10 @@ class RequestController extends GetxController {
     ever(locationPicked, (_) => _updateStep());
 
     final token = Get.find<AuthController>().token.value;
-    if (token.isNotEmpty) fetchRequests();
-    if (token.isNotEmpty) fetchPlaces();
+    if (token.isNotEmpty) {
+      fetchRequests();
+      fetchPlaces();
+    }
   }
 
   void _updateStep() {
@@ -84,34 +86,25 @@ class RequestController extends GetxController {
     }
   }
 
-Future<void> fetchPlaces() async {
-  isLoading.value = true;
-  try {
-    final resp = await reqService.getPlaceTypeDropDown();
-    
-    // Check if the data exists where you expect it
-    if (resp.statusCode == 200 && resp.data != null) {
-      final List? rawData = resp.data['data']; // Ensure this matches your API structure
-      
-      if (rawData != null) {
-        // assignAll is the standard for GetX RxLists
-        placeTypes.assignAll(
-          rawData.map((e) => PlacesModel.fromJson(e)).toList()
-        );
-
-        if (placeTypes.isNotEmpty) {
-          selectedPlace.value = placeTypes.first.id;
+  Future<void> fetchPlaces() async {
+    try {
+      final resp = await reqService.getPlaceTypeDropDown();
+      print('✅ Places response: ${resp.data}'); // debug
+      if (resp.statusCode == 200 && resp.data != null) {
+        final List? rawData = resp.data['data'];
+        if (rawData != null) {
+          placeTypes.assignAll(
+            rawData.map((e) => PlacesModel.fromJson(e)).toList(),
+          );
+          if (placeTypes.isNotEmpty) {
+            selectedPlace.value = placeTypes.first.id;
+          }
         }
-      } else {
-        print("API Success but 'data' field is null/empty");
       }
+    } catch (e) {
+      print('❌ Places error: $e');
     }
-  } catch (e) {
-    print("Error loading types: $e");
-  } finally {
-    isLoading.value = false;
   }
-}
 
   Future<void> openMapPicker() async {
     final LatLng? result = await Get.to(() => LocationPickerScreen());

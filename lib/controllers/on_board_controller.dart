@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:solarfusion/common/main_tab.dart';
 import 'package:solarfusion/screens/sign_up_screen.dart';
 
 class OnBoardController extends GetxController {
@@ -12,7 +13,7 @@ class OnBoardController extends GetxController {
 
   void nextPage() {
     if (selectPage.value >= 2) {
-      Get.offAll(() => SignUpScreen());
+      Get.offAll(() => MainTabScreen());
     } else {
       selectPage.value++;
       controller.animateToPage(

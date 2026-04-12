@@ -103,16 +103,8 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                 ),
 
-                // Image.asset(
-                //   "assets/images/splash_bg.png",
-                //   width: media.width,
-                //   height: media.height,
-                //   fit: BoxFit.cover,
-                //   color: const Color(0xfff5f5f5),
-                //   colorBlendMode: BlendMode.overlay,
-                // ),
                 Opacity(
-                  opacity: 0.7, // 0.0 = invisible, 1.0 = fully visible
+                  opacity: 0.7, 
                   child: Image.asset(
                     "assets/images/main_logo.png",
                     width: media.width * 0.7,

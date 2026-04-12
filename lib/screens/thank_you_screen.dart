@@ -25,12 +25,9 @@ class ThankYouScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            "assets/images/thank_you.png",
-            width: media.width * 0.6,
-          ),
-          const SizedBox(height: 15),
-          Text(
+                    const SizedBox(height: 15),
+
+           Text(
             "Thank You!",
             style: TextStyle(
               color: colorScheme.primary, // Using primary for emphasis
@@ -38,18 +35,17 @@ class ThankYouScreen extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            "For Your Request", 
-            style: TextStyle(
-              color: colorScheme.onSurface,
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-            ),
+                              const SizedBox(height: 5),
+
+          Image.asset(
+            "assets/images/thank_you.png",
+            width: media.width * 0.7,
           ),
+         
+         
           const SizedBox(height: 20),
           Text(
-            "Your request has been sent to our engineers, an Email has been sent to you with all the details",
+            "Your request has been sent to our engineers, \n an Email has been sent to you with all the details",
             textAlign: TextAlign.center,
             style: TextStyle(
               color: colorScheme.onSurface.withOpacity(0.8), 

@@ -77,6 +77,8 @@ class AuthController extends GetxController {
         token.value = resp.data['data'];
         currentUserId.value = resp.data['meta']['id'];
         await fetchUserDetail(currentUserId.value);
+              Get.find<RequestController>().fetchPlaces();
+
         Get.offAll(() => MainTabScreen());
       }
     } catch (e) {
@@ -121,7 +123,7 @@ class AuthController extends GetxController {
       );
 
       if (resp.statusCode == 200) {
-        Get.snackbar('Success', 'Account created successfully!');
+        Get.snackbar('Success', 'Check your email for the code!');
         Get.offAll(() => OtpSignupScreen());
       }
     } catch (e) {
@@ -152,42 +154,39 @@ class AuthController extends GetxController {
   void resendOTP() => sendEmailOTP();
 
   Future<void> verifyResetOTP() async {
-    if (otpCode.value.length < 6) {
-      Get.snackbar('Error', 'Please enter the full 6-digit code');
-      return;
-    }
-    isLoading.value = true;
     try {
       final resp = await _authService.sendResetOTP(
         txtEmail.text.trim(),
         otpCode.value,
       );
       if (resp.statusCode == 200) {
-        Get.snackbar('Success', 'OTP verified!');
         Get.off(() => ResetPassScreen());
       } else if (resp.statusCode == 404) {
         Get.snackbar('OTP', 'Please enter the correct OTP');
       }
     } catch (e) {
       Get.snackbar('Verification Failed', e.toString());
-    } finally {
-      isLoading.value = false;
     }
   }
 
   Future<void> verifySignUpOTP() async {
-   
-    isLoading.value = true;
     try {
       final resp = await _authService.sendSignUpOTP(
         emailController.text.trim(),
         otpCode.value,
       );
-      if (resp.statusCode == 200) Get.off(() => OnBoardScreen());
+      print(resp);
+      if (resp.statusCode == 200) {
+        token.value = resp.data['data'];
+        currentUserId.value = resp.data['meta']['id'];
+        await fetchUserDetail(currentUserId.value);
+        Get.snackbar('Success', 'Email verified successfully!');
+        Get.off(() => OnBoardScreen());
+      }
     } catch (e) {
-      Get.snackbar('Verification Failed', e.toString());
+      Get.snackbar('Verification Failed', "heck again again");
+      print(e);
     } finally {
-      isLoading.value = false;
     }
   }
 
