@@ -77,7 +77,7 @@ class AuthController extends GetxController {
         token.value = resp.data['data'];
         currentUserId.value = resp.data['meta']['id'];
         await fetchUserDetail(currentUserId.value);
-              Get.find<RequestController>().fetchPlaces();
+        Get.find<RequestController>().fetchPlaces();
 
         Get.offAll(() => MainTabScreen());
       }
@@ -186,8 +186,7 @@ class AuthController extends GetxController {
     } catch (e) {
       Get.snackbar('Verification Failed', "heck again again");
       print(e);
-    } finally {
-    }
+    } finally {}
   }
 
   // ── Password ───────────────────────────────────────────────────
@@ -245,29 +244,26 @@ class AuthController extends GetxController {
   Future<void> updateProfile() async {
     if (currentUser.value == null) return;
 
-    isLoading.value = true;
-    try {
-      final resp = await _authService.updateUser(
-        data: {
-          'Id': currentUser.value!.id,
-          'UserName': userNameController.text.trim(),
-          'Email': emailController.text.trim(),
-          'PhoneNumber': mobController.text.trim(),
-          'Address': addressController.text.trim(),
-          'RoleId': 3,
-        },
-        imagePath: profileImage.value?.path,
-      );
-      if (resp.statusCode == 200) {
-        currentUser.value = UserModel.fromJson(resp.data['data']);
+    final resp = await _authService.updateUser(
+      data: {
+        'Id': currentUser.value!.id,
+        'UserName': userNameController.text.trim(),
+        'Email': emailController.text.trim(),
+        'PhoneNumber': mobController.text.trim(),
+        'Address': addressController.text.trim(),
+        'RoleId': 3,
+      },
+      imagePath: profileImage.value?.path,
+    );
+    print(resp);
+    if (resp.statusCode == 200) {
+      if (resp.data != null) {
+        await fetchUserDetail(currentUser.value!.id);
         profileImage.value = null;
         _syncProfileFields();
+
         Get.snackbar('Success', 'Profile updated successfully');
       }
-    } catch (e) {
-      Get.snackbar('Update Error', e.toString());
-    } finally {
-      isLoading.value = false;
     }
   }
 

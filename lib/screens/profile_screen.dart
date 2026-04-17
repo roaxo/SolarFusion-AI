@@ -23,14 +23,15 @@ class ProfileScreen extends GetView<AuthController> {
           return const Center(child: CircularProgressIndicator());
         }
 
-        return CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
+        return Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.only(bottom: 12),
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    height: 160,
+                    height: 140,
                     decoration: BoxDecoration(
                       color: colorScheme.primary,
                       borderRadius: const BorderRadius.only(
@@ -66,11 +67,12 @@ class ProfileScreen extends GetView<AuthController> {
                                     themeController.isDarkMode.value
                                         ? Icons.light_mode
                                         : Icons.dark_mode,
+                                    color: colorScheme.onPrimary,
                                   ),
                                   onPressed: themeController.toggleTheme,
                                 ),
                               ),
-                              const SizedBox(width: 16,),
+                              const SizedBox(width: 8),
                               Container(
                                 decoration: BoxDecoration(
                                   color: colorScheme.onPrimary.withOpacity(0.2),
@@ -91,7 +93,7 @@ class ProfileScreen extends GetView<AuthController> {
                     ),
                   ),
 
-                  // Avatar
+                  // ── Avatar ───────────────────────────────────
                   Positioned(
                     bottom: -55,
                     left: 0,
@@ -112,9 +114,10 @@ class ProfileScreen extends GetView<AuthController> {
                                   boxShadow: [
                                     BoxShadow(
                                       color: colorScheme.primary.withOpacity(
-                                        0.8,
+                                        0.35,
                                       ),
-                                      blurRadius: 12,
+                                      blurRadius: 16,
+                                      spreadRadius: 2,
                                       offset: const Offset(0, 4),
                                     ),
                                   ],
@@ -129,20 +132,23 @@ class ProfileScreen extends GetView<AuthController> {
                                             controller.profileImage.value!.path,
                                           ),
                                         )
-                                      : (user.profileImage != null
+                                      : (user.profileImage != null &&
+                                                user.profileImage!.isNotEmpty
                                             ? NetworkImage(
                                                 "$baseUrl${user.profileImage}",
                                               )
                                             : null),
+                                  // The logic below ensures the icon ONLY shows if BOTH images are missing
                                   child:
-                                      controller.profileImage.value == null &&
-                                          user.profileImage == null
+                                      (controller.profileImage.value == null &&
+                                          (user.profileImage == null ||
+                                              user.profileImage!.isEmpty))
                                       ? Icon(
                                           Icons.person,
                                           size: 52,
                                           color: colorScheme.tertiary,
                                         )
-                                      : null,
+                                      : null, // Returning null here hides the icon so the backgroundImage shows through
                                 ),
                               ),
                               Positioned(
@@ -175,146 +181,154 @@ class ProfileScreen extends GetView<AuthController> {
               ),
             ),
 
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 68, bottom: 16),
-                child: Column(
-                  children: [
-                    Text(
-                      user.userName,
-                      style: TextStyle(
-                        color: colorScheme.onSurface,
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+            const SizedBox(height: 75),
+
+            // ── SCROLLABLE CONTENT ───────────────────────────────
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  // ── Name + role badge ──────────────────────────
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 12, bottom: 16),
+                      child: Column(
                         children: [
-                          Icon(
-                            Icons.verified_outlined,
-                            size: 13,
-                            color: colorScheme.primary,
-                          ),
-                          const SizedBox(width: 4),
                           Text(
-                            user.role.toUpperCase(),
+                            user.userName,
                             style: TextStyle(
-                              color: colorScheme.primary,
-                              fontSize: 11,
+                              color: colorScheme.onSurface,
+                              fontSize: 22,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colorScheme.primary.withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.verified_outlined,
+                                  size: 13,
+                                  color: colorScheme.primary,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  user.role.toUpperCase(),
+                                  style: TextStyle(
+                                    color: colorScheme.primary,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-            ),
+                  ),
 
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 25,
-                  vertical: 8,
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 3,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary,
-                        borderRadius: BorderRadius.circular(2),
+                  // ── Section label ──────────────────────────────
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 25,
+                        vertical: 8,
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Personal Information',
-                      style: TextStyle(
-                        color: colorScheme.onSurface,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            
-
-
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  _buildField(
-                    context: context,
-                    label: 'Username',
-                    currentValue: user.userName,
-                    controller: controller.userNameController,
-                    icon: Icons.person_outline_rounded,
-                  ),
-                  _buildField(
-                    context: context,
-                    label: 'Email',
-                    currentValue: user.email,
-                    controller: controller.emailController,
-                    icon: Icons.mail_outline_rounded,
-                    keyboardType: TextInputType.emailAddress,
-                  ),
-                  _buildField(
-                    context: context,
-                    label: 'Phone',
-                    currentValue: user.phoneNumber ?? 'Not set',
-                    controller: controller.mobController,
-                    icon: Icons.phone_outlined,
-                    keyboardType: TextInputType.phone,
-                  ),
-                  _buildField(
-                    context: context,
-                    label: 'Address',
-                    currentValue: user.address ?? 'Not set',
-                    controller: controller.addressController,
-                    icon: Icons.location_on_outlined,
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  Obx(
-                    () => SizedBox(
-                      width: double.infinity,
-                      height: 54,
-                      child: ElevatedButton(
-                        onPressed: controller.isLoading.value
-                            ? null
-                            : () => controller.updateProfile(),
-                        child: controller.isLoading.value
-                            ? SizedBox(
-                                height: 22,
-                                width: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: colorScheme.onPrimary,
-                                ),
-                              )
-                            : const Text('Save Changes'),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 3,
+                            height: 16,
+                            decoration: BoxDecoration(
+                              color: colorScheme.primary,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Personal Information',
+                            style: TextStyle(
+                              color: colorScheme.onSurface,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
-                ]),
+
+                  // ── Fields + save button ───────────────────────
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate([
+                        _buildField(
+                          context: context,
+                          label: 'Username',
+                          currentValue: user.userName,
+                          controller: controller.userNameController,
+                          icon: Icons.person_outline_rounded,
+                        ),
+                        _buildField(
+                          context: context,
+                          label: 'Email',
+                          currentValue: user.email,
+                          controller: controller.emailController,
+                          icon: Icons.mail_outline_rounded,
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                        _buildField(
+                          context: context,
+                          label: 'Phone',
+                          currentValue: user.phoneNumber ?? 'Not set',
+                          controller: controller.mobController,
+                          icon: Icons.phone_outlined,
+                          keyboardType: TextInputType.phone,
+                        ),
+                        _buildField(
+                          context: context,
+                          label: 'Address',
+                          currentValue: user.address ?? 'Not set',
+                          controller: controller.addressController,
+                          icon: Icons.location_on_outlined,
+                        ),
+                        const SizedBox(height: 28),
+                        Obx(
+                          () => SizedBox(
+                            width: double.infinity,
+                            height: 54,
+                            child: ElevatedButton(
+                              onPressed: controller.isLoading.value
+                                  ? null
+                                  : () => controller.updateProfile(),
+                              child: controller.isLoading.value
+                                  ? SizedBox(
+                                      height: 22,
+                                      width: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: colorScheme.onPrimary,
+                                      ),
+                                    )
+                                  : const Text('Save Changes'),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 32),
+                      ]),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

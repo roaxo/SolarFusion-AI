@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:solarfusion/common/dio_client.dart';
+import 'package:solarfusion/common/main_tab.dart';
 import 'package:solarfusion/common/theme.dart';
 import 'package:solarfusion/controllers/panel_controller.dart';
 import 'package:solarfusion/controllers/request_controller.dart';
@@ -53,10 +54,11 @@ class MainApp extends StatelessWidget {
         home:
         WelcomeScreen(),
         // HomeScreen(),
+        // MainTabScreen(),
         // EnergyDashboard(),
         //  WelcomeScreen()
 
-        // SplashScreen()
+//         SplashScreen()
         // RequestPanelScreen(),
         //  SplashScreen(),
       ),

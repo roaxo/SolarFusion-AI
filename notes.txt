@@ -5,13 +5,13 @@ roaaelghandour28@gmail.com
 mohamedaboelez334@gmail.com
 Mohamed.123
 
-better error ui
 apk link
-localization
-stack position 
-make the otp screens blue
-better place for dark/light button
-update profile error
 
+bottom -- battary
+power consumption --> anywhere
+corner curves
+tap -- hover
+dynamic bar
+when tapped color of container changes to the color of the icon
 
 

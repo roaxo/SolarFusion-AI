@@ -89,7 +89,6 @@ class RequestController extends GetxController {
   Future<void> fetchPlaces() async {
     try {
       final resp = await reqService.getPlaceTypeDropDown();
-      print('✅ Places response: ${resp.data}'); // debug
       if (resp.statusCode == 200 && resp.data != null) {
         final List? rawData = resp.data['data'];
         if (rawData != null) {
@@ -131,7 +130,7 @@ class RequestController extends GetxController {
         'lat': pickedLocation.value.latitude,
         'lng': pickedLocation.value.longitude,
         'address': addressController.text,
-        'placeTypeCode': selectedPlace.value ?? 0,
+        'placeTypeCode': selectedPlace.value,
       };
       final resp = await reqService.sendRequest(placeData);
 

@@ -88,20 +88,20 @@ class AuthService extends GetxService {
     return _dio.get('/api/User/GetById/$id');
   }
 
-  Future<Response> updateUser({
-    required Map<String, dynamic> data,
-    String? imagePath,
-  }) async {
-    final formData = FormData.fromMap(data);
-    if (imagePath != null && imagePath.isNotEmpty) {
-      formData.files.add(MapEntry(
-        'ProfileImageFile',
-        await MultipartFile.fromFile(
-          imagePath,
-          filename: imagePath.split('/').last,
-        ),
-      ));
-    }
-    return _dio.put('/api/User/Update', data: formData);
+    Future<Response> updateUser({
+      required Map<String, dynamic> data,
+      String? imagePath,
+    }) async {
+      final formData = FormData.fromMap(data);
+      if (imagePath != null && imagePath.isNotEmpty) {
+        formData.files.add(MapEntry(
+          'ProfileImageFile',
+          await MultipartFile.fromFile(
+            imagePath,
+            filename: imagePath.split('/').last,
+          ),
+        ));
+      }
+    return _dio.put('/api/User/Update', data: formData, options: Options(responseType: ResponseType.json));
   }
 }

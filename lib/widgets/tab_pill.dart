@@ -25,7 +25,6 @@ class TabPill extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
-            // Use primary for active, transparent for inactive
             color: isActive ? colorScheme.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(16),
           ),

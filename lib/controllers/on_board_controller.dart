@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:solarfusion/common/main_tab.dart';
-import 'package:solarfusion/screens/sign_up_screen.dart';
 
 class OnBoardController extends GetxController {
   var selectPage = 0.obs;
